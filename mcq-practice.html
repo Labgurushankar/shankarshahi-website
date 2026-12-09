@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b62">
+<title>Lab Guru Shankar | MCQ Academy</title>
+<style>
+:root{--navy:#123b62;--blue:#176c9c;--teal:#13877f;--bg:#f3f6fa;--ink:#172536;--muted:#657589;--line:#dce5ed;--green:#16834b;--red:#bd3e45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102f50,#176b91);color:#fff;padding:20px max(16px,calc((100% - 1120px)/2))}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:2px solid #c5e7ef;border-radius:50%;display:grid;place-items:center;font-size:25px}
+h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#d8eaf4;font-size:13px}
+main{max-width:1120px;margin:22px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card,.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 2px 8px #18334a08}
+.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span,.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.title{margin:0 0 12px;color:var(--navy);font-size:18px}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.subject{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;cursor:pointer;color:var(--ink)}
+.subject:hover{border-color:#70a9c8;background:#f9fcff}.subject b{display:block}.subject small{color:var(--muted)}
+.tag{display:inline-block;background:#eaf3f9;color:#17547d;padding:2px 8px;border-radius:20px;font-size:11px;margin-top:6px}
+button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.secondary{background:#e8eef4;color:#25445e}button:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=file]{max-width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.line{border:0;border-top:1px solid var(--line);margin:18px 0}
+#quiz{display:none}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:8px;background:#e9eef3;border-radius:8px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--teal);width:0}
+.question{font-size:18px;font-weight:700;margin:15px 0}.option{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin:8px 0;font-weight:500}
+.option.correct{border-color:var(--green);background:#eaf7ef}.option.wrong{border-color:var(--red);background:#fff0f0}
+.feedback{padding:12px;border-radius:9px;margin-top:12px;background:#eef4f8}.feedback.good{background:#eaf7ef}.feedback.bad{background:#fff0f0}
+.hide{display:none!important}.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+footer{max-width:1120px;margin:20px auto;padding:0 16px 25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:450px){.subjects{grid-template-columns:1fr}.result-grid{grid-template-columns:repeat(2,1fr)}header{padding:17px}h1{font-size:18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">🔬</div><div><h1>LAB GURU SHANKAR</h1><p>Medical Laboratory Technology · MCQ Academy</p></div></div></header>
+<main>
+<div class="stats">
+ <div class="stat"><strong>4,400</strong><span>Question-bank target</span></div>
+ <div class="stat"><strong id="loaded">20</strong><span>Questions loaded in this starter build</span></div>
+ <div class="stat"><strong id="attempted">0</strong><span>Questions attempted on this device</span></div>
+ <div class="stat"><strong id="accuracy">—</strong><span>Accuracy</span></div>
+</div>
+<section id="home" class="layout">
+ <div class="card"><div class="row"><h2 class="title">Choose a subject</h2><span class="muted">Mixed difficulty</span></div><div id="subjects" class="subjects"></div></div>
+ <div class="card">
+  <h2 class="title">Practice test</h2><p class="muted">Start a selected-subject test or mix questions from all currently loaded subjects.</p>
+  <div class="controls"><select id="mode"><option value="subject">Selected subject</option><option value="mixed">Mixed subjects</option></select><select id="count"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option><option>200</option></select></div>
+  <button id="start">Start practice</button>
+  <hr class="line">
+  <h2 class="title">Import question bank</h2><p class="muted">Admin/content workflow for adding reviewed questions. Import a JSON file; data is stored in this browser only in this starter build.</p>
+  <input id="file" type="file" accept=".json,application/json">
+  <div class="controls"><button class="secondary" id="template">Download JSON template</button><button class="secondary" id="export">Export imported questions</button></div>
+  <p class="muted" id="message">Question format: subject, question, options (4), answer (0–3), explanation, difficulty.</p>
+  <hr class="line"><h2 class="title">Coming in the full release</h2>
+  <p class="muted">Secure student accounts, shared cloud progress, admin login, database-backed question management and deployed custom subdomain require Cloudflare Pages plus a backend (Workers/D1).</p>
+ </div>
+</section>
+<section id="quiz" class="card">
+ <div class="row"><div><span class="muted" id="subjectLabel">Practice</span><h2 class="title" id="qnumber">Question</h2></div><button class="secondary" id="exit">Exit test</button></div>
+ <div class="progress"><i id="bar"></i></div><div class="row muted"><span id="position"></span><span id="score">Score: 0</span></div>
+ <div id="qtext" class="question"></div><div id="options"></div><div id="feedback" class="feedback hide"></div>
+ <div class="row" style="margin-top:16px"><button class="secondary" id="prev">Previous</button><button id="next" disabled>Next question</button></div>
+</section>
+<section id="result" class="card hide">
+ <h2 class="title">Test completed</h2><div class="result-grid">
+ <div class="stat"><strong id="rscore">0/0</strong><span>Score</span></div><div class="stat"><strong id="rpercent">0%</strong><span>Percentage</span></div>
+ <div class="stat"><strong id="rcorrect">0</strong><span>Correct</span></div><div class="stat"><strong id="rwrong">0</strong><span>Incorrect</span></div></div>
+ <p id="resultText"></p><button id="again">Back to home</button>
+</section>
+</main>
+<footer>Educational practice tool. Verify all clinical and laboratory information against current textbooks, validated methods, SOPs and authoritative guidelines. The included questions are starter examples, not the complete 4,400-question bank.</footer>
+<script>
+const targets=[["Microbiology",500],["Clinical Biochemistry",500],["Haematology",500],["Blood Banking & Transfusion",500],["Cytology",500],["Histopathology",500],["Immunology",500],["Parasitology",500],["Biostatistics",200],["Pharmacology",200]];
+const starter=[
+["Microbiology","Which stain is routinely used to demonstrate acid-fast bacilli in a sputum smear?",["Gram stain","Ziehl–Neelsen stain","Albert stain","India ink"],1,"Ziehl–Neelsen staining uses carbol fuchsin and acid-alcohol decolorization to demonstrate acid-fast organisms such as Mycobacterium tuberculosis.","Basic"],
+["Microbiology","Which medium is commonly used for isolation of Salmonella and Shigella from stool?",["Sabouraud dextrose agar","XLD agar","Lowenstein–Jensen medium","CLED agar"],1,"Xylose Lysine Deoxycholate (XLD) agar is selective and differential for enteric pathogens.","Intermediate"],
+["Clinical Biochemistry","Which enzyme is commonly used as a marker of hepatocellular injury?",["ALT","Amylase","CK-MB","Lipase"],0,"Alanine aminotransferase (ALT) is relatively liver-specific and commonly increases in hepatocellular injury.","Basic"],
+["Clinical Biochemistry","The Jaffe reaction for creatinine measurement uses:",["Benedict reagent","Alkaline picrate","Biuret reagent","Ninhydrin"],1,"Creatinine reacts with picrate in alkaline medium to form an orange-red creatinine-picrate complex.","Intermediate"],
+["Haematology","Which anticoagulant is preferred for routine complete blood count?",["Sodium citrate","Heparin","EDTA","Sodium fluoride"],2,"K2EDTA or K3EDTA is the standard anticoagulant for routine CBC testing.","Basic"],
+["Haematology","A decreased MCV indicates which red cell pattern?",["Macrocytosis","Microcytosis","Normocytosis","Polychromasia"],1,"MCV below the laboratory reference interval indicates microcytosis, commonly seen in iron deficiency and thalassaemia.","Basic"],
+["Blood Banking & Transfusion","Which immunoglobulin is most commonly associated with naturally occurring ABO antibodies?",["IgA","IgE","IgM","IgD"],2,"ABO antibodies are predominantly IgM, although group O individuals may also have clinically significant IgG anti-A and anti-B.","Intermediate"],
+["Blood Banking & Transfusion","What is the main purpose of a major crossmatch?",["Check donor platelet count","Detect incompatibility between recipient plasma and donor red cells","Measure haemoglobin","Screen for malaria"],1,"The major crossmatch tests recipient plasma against donor red cells to identify serological incompatibility before transfusion.","Basic"],
+["Cytology","Which stain is routinely used in conventional cervical cytology?",["Papanicolaou stain","Ziehl–Neelsen stain","Perls' stain","Sudan black"],0,"Papanicolaou stain provides nuclear and cytoplasmic detail for cervical cytology screening.","Basic"],
+["Cytology","The Bethesda System is used for reporting which specimen?",["CSF","Cervical cytology","Urine culture","Sputum culture"],1,"The Bethesda System standardizes reporting terminology for cervical cytology.","Intermediate"],
+["Histopathology","Which fixative is commonly used for routine surgical pathology specimens?",["10% neutral buffered formalin","Absolute methanol","Normal saline","Acetone"],0,"10% neutral buffered formalin (approximately 4% formaldehyde) is the routine fixative for most histopathology specimens.","Basic"],
+["Histopathology","Which stain is commonly used to demonstrate collagen in tissue sections?",["Masson's trichrome","Gram stain","Leishman stain","Sudan black"],0,"Masson's trichrome differentiates collagen from muscle and other tissue components.","Intermediate"],
+["Immunology","ELISA is primarily based on:",["Antigen–antibody reaction with enzyme-labelled detection","DNA sequencing","Cell counting by impedance","Radioactive decay only"],0,"ELISA detects antigen or antibody through specific binding and an enzyme-mediated colour reaction.","Basic"],
+["Immunology","Which immunoglobulin is usually produced first in a primary immune response?",["IgG","IgM","IgA","IgE"],1,"IgM is generally the first immunoglobulin produced during a primary immune response.","Basic"],
+["Parasitology","The infective stage of Entamoeba histolytica for humans is:",["Trophozoite","Mature quadrinucleate cyst","Oocyst","Sporozoite"],1,"Humans acquire infection by ingesting mature cysts, typically through contaminated food or water.","Basic"],
+["Parasitology","Which parasite is classically associated with nocturnal perianal itching?",["Ascaris lumbricoides","Enterobius vermicularis","Taenia saginata","Fasciola hepatica"],1,"Female Enterobius vermicularis migrate to the perianal region at night to lay eggs, causing itching.","Basic"],
+["Biostatistics","Which measure of central tendency is least affected by extreme values?",["Mean","Median","Range","Standard deviation"],1,"The median is resistant to outliers because it depends on the ordered middle observation(s).","Basic"],
+["Biostatistics","A p-value of 0.03 means:",["There is a 3% probability that the null hypothesis is true","Assuming the null hypothesis and model assumptions, data this extreme or more extreme have probability 0.03","The alternative hypothesis is 97% certain","The study has 97% power"],1,"A p-value is calculated under the null hypothesis; it is not the probability that the null hypothesis is true.","Advanced"],
+["Pharmacology","Which route provides 100% bioavailability by definition?",["Oral","Intramuscular","Subcutaneous","Intravenous"],3,"Intravenous administration delivers the administered dose directly into systemic circulation.","Basic"],
+["Pharmacology","Which is a recognized adverse effect of aminoglycosides?",["Ototoxicity","Hyperthyroidism","Constipation in all patients","Hypoglycaemia in all patients"],0,"Aminoglycosides can cause ototoxicity and nephrotoxicity; appropriate dosing and monitoring are important.","Intermediate"]
+].map(x=>({subject:x[0],question:x[1],options:x[2],answer:x[3],explanation:x[4],difficulty:x[5]}));
+let bank=[...starter],selected="Microbiology",quiz=[],index=0,answers={},points=0;
+const el=id=>document.getElementById(id);
+function load(){try{bank=bank.concat(JSON.parse(localStorage.getItem("lgshankar_bank")||"[]"))}catch(e){}}
+function stats(){let a=[];try{a=JSON.parse(localStorage.getItem("lgshankar_attempts")||"[]")}catch(e){}el("loaded").textContent=bank.length;el("attempted").textContent=a.length;el("accuracy").textContent=a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+"%":"—"}
+function renderSubjects(){el("subjects").innerHTML=targets.map(([s,n])=>`<button class="subject" data-subject="${s}"><b>${s}</b><small>Target ${n} · Loaded ${bank.filter(q=>q.subject===s).length}</small><br><span class="tag">Open practice</span></button>`).join("");document.querySelectorAll(".subject").forEach(b=>b.onclick=()=>{selected=b.dataset.subject;el("mode").value="subject";begin()})}
+function begin(){let pool=el("mode").value==="mixed"?bank:bank.filter(q=>q.subject===selected);if(!pool.length){alert("No questions are loaded for this subject yet. Import the reviewed subject question bank to begin.");return}let n=Math.min(+el("count").value,pool.length);quiz=[...pool].sort(()=>Math.random()-.5).slice(0,n);index=0;answers={};points=0;el("home").classList.add("hide");el("result").classList.add("hide");el("quiz").style.display="block";show()}
+function show(){let q=quiz[index];el("subjectLabel").textContent=q.subject+" · "+q.difficulty;el("qnumber").textContent="Question "+(index+1);el("qtext").textContent=q.question;el("position").textContent=(index+1)+" / "+quiz.length;el("score").textContent="Score: "+points;el("bar").style.width=((index+1)/quiz.length*100)+"%";el("feedback").className="feedback hide";el("feedback").textContent="";el("options").innerHTML=q.options.map((v,i)=>`<button class="option" data-i="${i}">${"ABCD"[i]}. ${v}</button>`).join("");document.querySelectorAll(".option").forEach(b=>b.onclick=()=>answer(+b.dataset.i));el("prev").disabled=index===0;el("next").textContent=index===quiz.length-1?"Finish test":"Next question";el("next").disabled=answers[index]===undefined;if(answers[index]!==undefined)reveal(answers[index])}
+function answer(i){if(answers[index]!==undefined)return;answers[index]=i;let q=quiz[index],correct=i===q.answer;if(correct)points++;let attempts=[];try{attempts=JSON.parse(localStorage.getItem("lgshankar_attempts")||"[]")}catch(e){}attempts.push({subject:q.subject,correct});localStorage.setItem("lgshankar_attempts",JSON.stringify(attempts.slice(-10000)));reveal(i);stats()}
+function reveal(i){let q=quiz[index],ok=i===q.answer;document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});el("feedback").className="feedback "+(ok?"good":"bad");el("feedback").innerHTML=(ok?"Correct!":"Incorrect. Correct answer: "+ "ABCD"[q.answer]+".")+"<br>"+q.explanation;el("next").disabled=false;el("score").textContent="Score: "+points}
+function finish(){let total=quiz.length,p=Math.round(points/total*100);el("quiz").style.display="none";el("result").classList.remove("hide");el("rscore").textContent=points+"/"+total;el("rpercent").textContent=p+"%";el("rcorrect").textContent=points;el("rwrong").textContent=total-points;el("resultText").textContent=p>=80?"Excellent work. Continue with advanced questions.":p>=60?"Good effort. Review incorrect answers and practise again.":"Keep practising and revise the explanations."}
+el("start").onclick=begin;el("next").onclick=()=>{if(index<quiz.length-1){index++;show()}else finish()};el("prev").onclick=()=>{if(index>0){index--;show()}};el("exit").onclick=()=>{el("quiz").style.display="none";el("home").classList.remove("hide")};el("again").onclick=()=>{el("result").classList.add("hide");el("home").classList.remove("hide")};
+el("file").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error("The JSON root must be an array.");for(let q of data){if(!q.subject||!q.question||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3||!q.explanation)throw Error("Each item needs subject, question, 4 options, answer 0–3 and explanation.");}let saved=JSON.parse(localStorage.getItem("lgshankar_bank")||"[]");saved.push(...data);localStorage.setItem("lgshankar_bank",JSON.stringify(saved));bank=[...starter,...saved];renderSubjects();stats();el("message").textContent="Imported "+data.length+" questions into this browser."}catch(err){el("message").textContent="Import failed: "+err.message}};
+el("template").onclick=()=>{let x=[{subject:"Microbiology",question:"Question text",options:["Option A","Option B","Option C","Option D"],answer:0,explanation:"Explanation and reference.",difficulty:"Basic"}];download("lab-guru-question-template.json",JSON.stringify(x,null,2),"application/json")};
+el("export").onclick=()=>{let x=JSON.parse(localStorage.getItem("lgshankar_bank")||"[]");download("lab-guru-imported-questions.json",JSON.stringify(x,null,2),"application/json")};
+function download(name,text,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+load();renderSubjects();stats();
+</script></body></html>
