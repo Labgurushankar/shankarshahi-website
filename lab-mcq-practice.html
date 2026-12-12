@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAB MCQ Practice</title>
+<style>
+body{margin:0;background:#f4f7f8}
+#labmcq{font-family:system-ui,Arial,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;color:#17252a}
+#labmcq h1{margin:0 0 4px;color:#0b6e69}
+#labmcq .card{background:#fff;border:1px solid #d6e2e3;border-radius:12px;padding:20px;margin-top:16px}
+#labmcq button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #0b6e69;padding:10px 16px;background:#0b6e69;color:#fff}
+#labmcq button.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#fff;color:#17252a;border-color:#c3d3d5}
+#labmcq button.opt:disabled{cursor:default}
+#labmcq button.right{background:#dff3e4;border-color:#23834a}
+#labmcq button.wrong{background:#fbe3e3;border-color:#b83232}
+#labmcq select{font:inherit;padding:9px;border-radius:8px;margin:0 8px 8px 0}
+#labmcq .muted{color:#566a70;font-size:14px}
+</style>
+</head>
+<body>
+<div id="labmcq">
+  <h1>LAB MCQ Practice</h1>
+  <div class="muted">Medical laboratory practice questions</div>
+  <div class="card" id="lm-box"></div>
+</div>
+<script>
+(function(){
+// ADD QUESTIONS HERE: [subject, question, correct answer, wrong, wrong, wrong, explanation]
+var Q=[
+["Hematology","Which anticoagulant is preferred for a complete blood count?","K2 EDTA","Sodium citrate","Heparin","Sodium fluoride","EDTA preserves blood cell shape and size well."],
+["Hematology","Which stain is used for a reticulocyte count?","New methylene blue","Leishman stain","Ziehl-Neelsen stain","India ink","This supravital stain shows the leftover RNA in reticulocytes."],
+["Hematology","Which anticoagulant is used for the Westergren ESR method?","Trisodium citrate","Potassium oxalate","Sodium fluoride","Lithium heparin","Blood is diluted 4:1 with citrate."],
+["Biochemistry","Which additive prevents glycolysis in a glucose sample?","Sodium fluoride","Sodium citrate","Lithium heparin","Silica","Fluoride inhibits the enzyme enolase."],
+["Biochemistry","The Jaffe reaction is used to estimate:","Creatinine","Urea","Uric acid","Bilirubin","Creatinine reacts with alkaline picrate to give an orange-red colour."],
+["Biochemistry","Which fasting plasma glucose value is in the diabetes range?","126 mg/dL or higher","90 mg/dL","100 mg/dL","110 mg/dL","Diagnosis usually needs confirmation by repeat testing."],
+["Microbiology","Which stain is used for acid-fast bacilli?","Ziehl-Neelsen","Gram","Giemsa","Albert","Mycobacteria keep carbol fuchsin after acid-alcohol."],
+["Microbiology","What is the mordant in Gram staining?","Iodine","Crystal violet","Safranin","Acetone","Iodine forms a complex with crystal violet."],
+["Microbiology","Standard autoclave conditions are:","121°C for 15 minutes at 15 psi","100°C for 5 minutes","160°C for 10 minutes","80°C for 30 minutes","Moist heat under pressure destroys spores."],
+["Blood Bank","Which red cells are used as the universal donor in emergencies?","O negative","AB positive","A negative","O positive","O negative red cells lack A, B and RhD antigens."],
+["Blood Bank","The direct antiglobulin test detects:","Antibody or complement coating red cells in the body","Free antibody in serum only","ABO group of plasma","Platelet count","The indirect test looks for free antibody in serum."],
+["Blood Bank","Forward blood grouping tests:","Patient red cells with known antisera","Patient serum with known red cells","Donor serum with patient serum","Patient plasma with saline","Reverse grouping uses serum or plasma with known cells."],
+["Clinical Pathology","Benedict's test detects:","Reducing sugars","Proteins","Bile salts","Blood","A colour change shows reduction of copper."],
+["Clinical Pathology","Rothera's test detects:","Ketone bodies","Urobilinogen","Glucose","Protein","It detects acetone and acetoacetate."],
+["Clinical Pathology","Bence Jones protein in urine is associated with:","Multiple myeloma","Typhoid fever","Malaria","Appendicitis","These are free immunoglobulin light chains."],
+["Immunology","The Widal test is used in the diagnosis of:","Enteric (typhoid) fever","Tuberculosis","Syphilis","Dengue","It detects agglutinating antibodies against Salmonella antigens."],
+["Immunology","Which immunoglobulin crosses the placenta?","IgG","IgM","IgA","IgE","IgG gives the newborn passive immunity."],
+["Immunology","A positive HBsAg result indicates:","Hepatitis B infection","Immunity after vaccination","Hepatitis A infection","HIV infection","Vaccination produces anti-HBs, not a lasting positive HBsAg."]
+];
+var box=document.getElementById("lm-box"),set,i,score,missed;
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;box.appendChild(e);return e;}
+function mix(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function home(){
+  box.textContent="";el("h2","Start a practice test");
+  var s=el("select");s.setAttribute("aria-label","Subject");
+  ["All subjects"].concat(Q.map(function(q){return q[0]}).filter(function(v,n,a){return a.indexOf(v)===n})).forEach(function(n){s.add(new Option(n,n))});
+  var c=el("select");c.setAttribute("aria-label","Number of questions");
+  [["5 questions",5],["10 questions",10],["All questions",9999]].forEach(function(o){c.add(new Option(o[0],o[1]))});
+  el("button","Start").onclick=function(){
+    set=mix(Q.filter(function(q){return s.value==="All subjects"||q[0]===s.value})).slice(0,+c.value);
+    i=0;score=0;missed=[];show();
+  };
+}
+function show(){
+  var q=set[i];box.textContent="";
+  el("div",q[0]+" · Question "+(i+1)+" of "+set.length+" · Score "+score,"muted");el("h3",q[1]);
+  var btns=mix(q.slice(2,6)).map(function(t){var b=el("button",t,"opt");b.onclick=function(){
+    var ok=t===q[2];if(ok)score++;else missed.push(q);
+    btns.forEach(function(x){x.disabled=true;if(x.textContent===q[2])x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    el("p",(ok?"Correct. ":"Not correct. ")+q[6]).setAttribute("role","status");
+    el("button",i+1<set.length?"Next question":"See result").onclick=function(){i++;i<set.length?show():result()};
+  };return b;});
+}
+function result(){
+  box.textContent="";el("h2","Your score: "+score+" / "+set.length+" ("+Math.round(score/set.length*100)+"%)");
+  if(missed.length){el("h3","Review these");missed.forEach(function(q){el("p",q[1]+" Answer: "+q[2])})}
+  el("button","Practice again").onclick=home;
+}
+home();
+})();
+</script>
+</body>
+</html>
