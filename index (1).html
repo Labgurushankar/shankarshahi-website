@@ -667,6 +667,12 @@
       if(target){
         target.classList.remove('qc-detail-hidden');
         target.classList.add('qc-detail-active');
+        // Troubleshooting sits inside the Westgard card, so show that card too
+        const parent = target.parentElement.closest('.qc-detail-hidden');
+        if(parent){
+          parent.classList.remove('qc-detail-hidden');
+          parent.classList.add('qc-detail-active');
+        }
         target.scrollIntoView({behavior:'smooth', block:'start'});
       }
     });
