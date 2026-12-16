@@ -132,14 +132,23 @@
 }
 </style>
 
+<style>
+/* Full-width navigation: start with Home and use the former brand space for menu items. */
+.brand{display:none!important}
+@media(min-width:751px){
+  .main-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;box-sizing:border-box}
+  .nav-links{display:flex!important;flex:1 1 100%;width:100%;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+  .menu-button{display:none!important}
+}
+@media(max-width:750px){
+  .main-nav{justify-content:flex-end}
+}
+</style>
+
 </head>
 <body>
 <header class="top-ribbon">
   <nav class="main-nav">
-    <a class="brand" href="#home">
-      <span class="brand-icon">🔬</span>
-      <span class="brand-text"><strong>SHANKAR SHAHI</strong><small>Senior Medical Laboratory Technologist &amp; Quality Control Expert</small></span>
-    </a>
     <button id="menu" class="menu-button" aria-label="Open navigation">☰</button>
     <div id="links" class="nav-links">
       <a class="active" href="#home">Home</a>
