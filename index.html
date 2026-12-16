@@ -96,32 +96,40 @@
 
 
 <style>
-/* Added feature banner: leaves all existing website sections and styles intact. */
+/* Compact full-width MCQ feature banner; isolated from existing site sections. */
 .lab-mcq-hot-banner{
-  position:relative;isolation:isolate;overflow:hidden;
-  max-width:1180px;margin:28px auto 34px;padding:clamp(22px,4vw,42px);
-  border-radius:22px;color:#fff;text-decoration:none;display:grid;
-  grid-template-columns:minmax(0,1.45fr) minmax(210px,.75fr);gap:22px;align-items:center;
-  background:radial-gradient(circle at 85% 15%,rgba(61,205,255,.34),transparent 34%),
-    linear-gradient(120deg,#071d3d 0%,#0b4f91 55%,#087db5 100%);
-  box-shadow:0 16px 38px rgba(4,42,83,.22);
-  border:1px solid rgba(255,255,255,.18);
+  position:relative;isolation:isolate;overflow:hidden;width:100%;box-sizing:border-box;
+  margin:14px 0 22px;padding:16px clamp(18px,3vw,34px);
+  border-radius:12px;color:#fff;text-decoration:none;display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(150px,.55fr);gap:16px;align-items:center;
+  background:radial-gradient(circle at 85% 15%,rgba(61,205,255,.28),transparent 34%),
+    linear-gradient(110deg,#071d3d 0%,#0b4f91 58%,#087db5 100%);
+  box-shadow:0 8px 22px rgba(4,42,83,.17);border:1px solid rgba(255,255,255,.16);
 }
-.lab-mcq-hot-banner:before,.lab-mcq-hot-banner:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.12);border-radius:50%;}
-.lab-mcq-hot-banner:before{width:280px;height:280px;right:8%;top:-175px}
-.lab-mcq-hot-banner:after{width:210px;height:210px;right:13%;bottom:-155px}
+.lab-mcq-hot-banner:before,.lab-mcq-hot-banner:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.10);border-radius:50%;}
+.lab-mcq-hot-banner:before{width:190px;height:190px;right:8%;top:-125px}
+.lab-mcq-hot-banner:after{width:150px;height:150px;right:13%;bottom:-112px}
 .lab-mcq-copy{position:relative;z-index:1}
-.lab-mcq-kicker{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#e53935;color:#fff;font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 5px 15px rgba(0,0,0,.18)}
-.lab-mcq-copy h2{margin:15px 0 8px;color:#fff;font-size:clamp(27px,4vw,43px);line-height:1.08;font-weight:900;letter-spacing:.3px}
-.lab-mcq-copy p{margin:0;color:#e5f3ff;font-size:clamp(14px,1.7vw,17px);line-height:1.6;max-width:650px}
-.lab-mcq-subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.lab-mcq-subjects span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:700;color:#f3f9ff}
-.lab-mcq-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-.lab-mcq-icon{width:116px;height:116px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.28);font-size:62px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 28px rgba(0,0,0,.18)}
-.lab-mcq-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:999px;background:#fff;color:#07518c;font-size:14px;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
-.lab-mcq-hot-banner:hover .lab-mcq-cta{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
-.lab-mcq-hot-banner:focus-visible{outline:4px solid #ffca28;outline-offset:4px}
-@media(max-width:680px){.lab-mcq-hot-banner{grid-template-columns:1fr;margin:20px 14px 28px;padding:24px 20px;text-align:center}.lab-mcq-subjects{justify-content:center}.lab-mcq-visual{gap:10px}.lab-mcq-icon{width:84px;height:84px;border-radius:22px;font-size:46px}.lab-mcq-copy p{margin-inline:auto}}
+.lab-mcq-kicker{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#e53935;color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.lab-mcq-copy h2{margin:7px 0 4px;color:#fff;font-size:clamp(22px,2.5vw,30px);line-height:1.08;font-weight:900;letter-spacing:.2px}
+.lab-mcq-copy p{margin:0;color:#e5f3ff;font-size:13px;line-height:1.4;max-width:780px}
+.lab-mcq-subjects{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.lab-mcq-subjects span{padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:10px;font-weight:700;color:#f3f9ff}
+.lab-mcq-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+.lab-mcq-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:32px}
+.lab-mcq-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:999px;background:#fff;color:#07518c;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.lab-mcq-hot-banner:hover .lab-mcq-cta{transform:translateY(-1px)}
+.lab-mcq-hot-banner:focus-visible{outline:3px solid #ffca28;outline-offset:3px}
+/* Give the menu item the same prominent treatment as Virtual Lab. */
+.lab-mcq-nav{color:#06182e!important;background:#ffd54f!important;height:38px!important;padding:0 12px!important;border-radius:999px;font-weight:900!important;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.2)}
+.lab-mcq-nav:hover{background:#ffe58a!important;color:#06182e!important}
+@media(max-width:680px){
+  .lab-mcq-hot-banner{grid-template-columns:minmax(0,1fr) auto;margin:10px 0 18px;padding:13px 14px;gap:8px;border-radius:10px;text-align:left}
+  .lab-mcq-copy h2{font-size:21px}.lab-mcq-copy p{font-size:11px;line-height:1.35}
+  .lab-mcq-subjects{gap:4px;margin-top:7px}.lab-mcq-subjects span{font-size:9px;padding:3px 6px}
+  .lab-mcq-icon{width:42px;height:42px;font-size:24px;border-radius:12px}.lab-mcq-cta{font-size:9px;padding:7px 9px;white-space:normal}
+  .lab-mcq-nav{height:42px!important;border-radius:8px;padding:0 10px!important}
+}
 </style>
 
 </head>
@@ -138,7 +146,7 @@
       <a href="#about">About Me</a>
       <a href="/tb-lqas-form.html">TB LQAS</a>
       <a class="virtual-lab-nav" href="virtual-lab.html">🔬 Virtual Lab</a>
-      <a href="lab-mcq-practice.html" target="_blank" onclick="var w=window.open(this.href,'labmcq','width=720,height=800,scrollbars=yes,resizable=yes'); if(w){w.focus();return false;}">LAB MCQ Practice</a>
+      <a class="lab-mcq-nav" href="lab-mcq-practice.html" target="_blank" rel="noopener">🔥 HOT TOPIC · MCQ Practice</a>
       <a href="#quality">QC Calculators</a>
       <a href="#qms">QMS System</a><a href="#lis">Lab LIS</a>
       <a href="#books">Books</a>
