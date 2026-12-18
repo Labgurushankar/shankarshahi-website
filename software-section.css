@@ -1,0 +1,30 @@
+
+/* Shankar QMS + Inventory cards: feature list beside poster image */
+.software-products-section{scroll-margin-top:90px}
+.software-product-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:1180px;margin:24px auto}
+.software-product{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:22px;align-items:center;padding:22px;border-radius:18px;border:1px solid #dce7ef;box-shadow:0 10px 28px rgba(17,48,78,.09);background:linear-gradient(135deg,#f5faff,#fff)}
+.quality-product{border-left:6px solid #1676c5;background:linear-gradient(120deg,#edf6ff,#fff)}
+.inventory-product{border-left:6px solid #16866b;background:linear-gradient(120deg,#eaf8f2,#fff)}
+.software-product-copy{min-width:0}
+.software-product-tag{display:inline-block;padding:7px 11px;border-radius:999px;background:#fff;color:#176eb2;font-size:10px;letter-spacing:.8px;font-weight:900}
+.inventory-product .software-product-tag{color:#16866b}
+.software-product h3{font-size:23px;line-height:1.25;color:#17324b;margin:13px 0 7px}
+.software-product-copy>p{font-size:14px;line-height:1.6;color:#536779;margin:0 0 12px}
+.software-product h4{font-size:15px;margin:8px 0;color:#203e58}
+.software-feature-list{list-style:none;padding:0;margin:0 0 17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.software-feature-list li{position:relative;padding-left:19px;font-size:13px;line-height:1.45;color:#304b60}
+.software-feature-list li:before{content:"✓";position:absolute;left:0;top:0;color:#1676c5;font-weight:900}
+.inventory-product .software-feature-list li:before{color:#16866b}
+.software-download-btn{display:inline-block;background:#1676c5;color:#fff;text-decoration:none;padding:10px 17px;border-radius:9px;font-size:13px;font-weight:800}
+.inventory-product .software-download-btn{background:#16866b}
+.software-download-btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.software-product-visual{display:flex;align-items:center;justify-content:center;min-width:0}
+.software-product-visual img{display:block;width:min(100%,330px);height:auto;max-height:420px;object-fit:contain;border-radius:8px;box-shadow:0 8px 22px rgba(10,35,65,.16)}
+.software-update-note{font-size:12px;color:#65788a;background:#f3f6f9;border-left:3px solid #8aa6bc;padding:10px 13px;border-radius:7px}
+@media(max-width:760px){
+ .software-product{grid-template-columns:1fr;gap:17px;padding:18px}
+ .software-product-visual{grid-row:1}
+ .software-product-visual img{width:min(100%,270px);max-height:350px}
+ .software-product h3{font-size:21px}
+}
+@media(max-width:430px){.software-feature-list{grid-template-columns:1fr}}
