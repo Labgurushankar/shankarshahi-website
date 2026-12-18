@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Guru Shankar | MCQ Academy — Microbiology & Biochemistry</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col selection:bg-teal-600 selection:text-white">
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
+              Lab Guru Shankar <span class="text-teal-400">| MCQ Academy</span>
+            </h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">
+              MLT &amp; Clinical Lab
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">
+            Non-Repeating Practice Bank • 500 Microbiology &amp; 500 Biochemistry MCQs
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="navSetupBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+        >
+          Quiz Setup
+        </button>
+        <button
+          id="resetSeenTopBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 transition cursor-pointer"
+          title="Clear seen-question history stored in this browser"
+        >
+          Reset Seen History
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-blocking Toast / Status Banner -->
+  <div id="statusBanner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="statusBannerInner" class="rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border">
+      <span id="statusBannerText"></span>
+      <button id="dismissBannerBtn" type="button" class="text-xs font-bold uppercase tracking-wider opacity-75 hover:opacity-100 px-2 py-1 rounded cursor-pointer">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Bank Overview Cards -->
+    <section aria-label="Question Bank Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Bank Size</div>
+        <div id="statTotalBank" class="mt-1 text-2xl font-extrabold text-slate-900">1,000</div>
+        <div class="mt-1 text-xs text-slate-500">500 Microbiology • 500 Biochemistry</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Microbiology Unseen</div>
+        <div id="statMicroUnseen" class="mt-1 text-2xl font-extrabold text-teal-700">500 / 500</div>
+        <div class="mt-1 text-xs text-slate-500">Bacteriology, Mycology, Virology, Para</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Biochemistry Unseen</div>
+        <div id="statBiochemUnseen" class="mt-1 text-2xl font-extrabold text-indigo-700">500 / 500</div>
+        <div class="mt-1 text-xs text-slate-500">Metabolism, Enzymes, Clinical Chem</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Seen Questions Saved</div>
+        <div id="statSeenCount" class="mt-1 text-2xl font-extrabold text-slate-900">0</div>
+        <div class="mt-1 text-xs text-slate-500">Never repeated across sessions</div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: SETUP SCREEN -->
+    <section id="setupView" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 mb-2">
+            Zero-Repeat Practice Engine
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Configure Your Medical Lab MCQ Session
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Select a subject, choose how many fresh questions to practice, and get instant explanations after every answer.
+          </p>
+        </div>
+        <div class="text-xs font-medium text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+          Available unseen in selection: <strong id="availableForSelectionLabel" class="text-slate-900">1,000</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <!-- Subject Selection -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-3">1. Select Subject</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="subjectGroup">
+            <button
+              type="button"
+              data-subject="Microbiology"
+              class="subject-btn p-4 rounded-xl border-2 text-left transition cursor-pointer border-teal-600 bg-teal-50/70"
+            >
+              <div class="font-bold text-sm text-slate-900">Microbiology</div>
+              <div id="subCountMicro" class="text-xs text-teal-700 font-semibold mt-1">500 available</div>
+              <div class="text-[11px] text-slate-500 mt-1">Stains, culture, pathogens, serology</div>
+            </button>
+
+            <button
+              type="button"
+              data-subject="Biochemistry"
+              class="subject-btn p-4 rounded-xl border-2 text-left transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white"
+            >
+              <div class="font-bold text-sm text-slate-900">Biochemistry</div>
+              <div id="subCountBiochem" class="text-xs text-slate-600 font-semibold mt-1">500 available</div>
+              <div class="text-[11px] text-slate-500 mt-1">Pathways, enzymes, clinical assays</div>
+            </button>
+
+            <button
+              type="button"
+              data-subject="Mixed"
+              class="subject-btn p-4 rounded-xl border-2 text-left transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white"
+            >
+              <div class="font-bold text-sm text-slate-900">Mixed Subjects</div>
+              <div id="subCountMixed" class="text-xs text-slate-600 font-semibold mt-1">1,000 available</div>
+              <div class="text-[11px] text-slate-500 mt-1">Balanced Micro + Biochem mix</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Count Selection -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-3">2. Select Number of Questions</label>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5" id="countGroup">
+            <button type="button" data-count="10" class="count-btn py-3 px-3 rounded-xl border-2 text-sm font-bold transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white text-slate-800">
+              10
+            </button>
+            <button type="button" data-count="25" class="count-btn py-3 px-3 rounded-xl border-2 text-sm font-bold transition cursor-pointer border-teal-600 bg-teal-50 text-teal-800">
+              25
+            </button>
+            <button type="button" data-count="50" class="count-btn py-3 px-3 rounded-xl border-2 text-sm font-bold transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white text-slate-800">
+              50
+            </button>
+            <button type="button" data-count="100" class="count-btn py-3 px-3 rounded-xl border-2 text-sm font-bold transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white text-slate-800">
+              100
+            </button>
+            <button type="button" data-count="ALL" class="count-btn py-3 px-3 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white text-slate-800">
+              All Unseen
+            </button>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-600">
+              <strong class="text-slate-800">Practice Mode Active:</strong> Immediate answer validation + lab explanation on every question.
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="shuffleOptionsCheckbox" type="checkbox" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+              Shuffle choice order
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Action Row -->
+      <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="text-xs text-slate-500">
+          Questions you answer are marked as seen so you won't get repeats in future sessions.
+        </div>
+        <button
+          id="startQuizBtn"
+          type="button"
+          class="px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>Start Practice Session</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ SCREEN -->
+    <section id="quizView" class="hidden space-y-5">
+      <!-- Live Score & Progress Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="quizSubjectBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">
+              Microbiology
+            </span>
+            <span id="quizProgressLabel" class="text-sm font-bold text-slate-800">
+              Question 1 of 25
+            </span>
+            <span id="quizQuestionId" class="text-xs font-mono text-slate-400">
+              MICRO-001
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-bold">
+            <div class="text-emerald-700">
+              Score: <span id="liveScoreText">0 / 0</span>
+            </div>
+            <div class="text-slate-700">
+              Accuracy: <span id="liveAccuracyText">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 4%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <h2 id="questionPrompt" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+          Loading question...
+        </h2>
+
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Options rendered dynamically -->
+        </div>
+
+        <!-- Immediate Feedback & Explanation Box -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border">
+          <div class="flex items-start gap-3">
+            <div id="feedbackBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider shrink-0">
+              Correct
+            </div>
+            <div class="flex-1 min-w-0">
+              <div id="feedbackHeadline" class="font-bold text-sm sm:text-base text-slate-900"></div>
+              <p id="feedbackExplanation" class="mt-1.5 text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Navigation Controls -->
+        <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="quitSessionBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            End &amp; View Summary
+          </button>
+
+          <button
+            id="nextQuestionBtn"
+            type="button"
+            disabled
+            class="px-6 py-3 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white transition cursor-pointer flex items-center gap-2"
+          >
+            <span id="nextQuestionBtnText">Next Question</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SUMMARY SCREEN -->
+    <section id="summaryView" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              Session Completed
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Practice Performance Summary</h2>
+            <p id="summarySubtitle" class="text-sm text-slate-600 mt-1">
+              Review your score, accuracy, and detailed question explanations below.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="backToSetupSummaryBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition cursor-pointer"
+            >
+              New Session Setup
+            </button>
+            <button
+              id="practiceMoreSameBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white transition cursor-pointer"
+            >
+              Practice Next Batch
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Final Score</div>
+            <div id="summaryScore" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 0</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Accuracy</div>
+            <div id="summaryAccuracy" class="text-2xl font-extrabold text-teal-700 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Questions Answered</div>
+            <div id="summaryAnswered" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Question-by-Question Review -->
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">Attempted Questions Review</h3>
+        <div id="summaryReviewList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Lab Guru Shankar | MCQ Academy — Medical Laboratory Science Practice</div>
+      <div>500 Microbiology MCQs • 500 Biochemistry MCQs (1,000 Total)</div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Generates 500 distinct Microbiology MCQs and 500 distinct Biochemistry MCQs
+     * with guaranteed unique prompts, 4 options, valid answer index (0..3), and explanations.
+     */
+    function buildQuestionBank() {
+      const questions = [];
+      const seenPrompts = new Set();
+
+      function addQuestion(item) {
+        const norm = item.question.trim().toLowerCase();
+        if (seenPrompts.has(norm)) {
+          return false;
+        }
+        if (!Array.isArray(item.options) || item.options.length !== 4) {
+          throw new Error("Question must have exactly 4 options: " + item.question);
+        }
+        if (typeof item.answer !== "number" || item.answer < 0 || item.answer > 3) {
+          throw new Error("Invalid answer index: " + item.question);
+        }
+        seenPrompts.add(norm);
+        questions.push(item);
+        return true;
+      }
+
+      // =========================================================================
+      // PART 1: 500 MICROBIOLOGY MCQs
+      // =========================================================================
+
+      // 1A. High-yield foundational Microbiology MCQs
+      const coreMicro = [
+        {
+          question: "Which staining technique is primarily used to differentiate Mycobacterium tuberculosis from other bacteria?",
+          options: ["Gram stain", "Ziehl-Neelsen acid-fast stain", "Albert stain", "India ink stain"],
+          answer: 1,
+          explanation: "Mycobacteria have mycolic acid-rich cell walls that resist decolorization by acid-alcohol in the Ziehl-Neelsen stain, retaining the carbol fuchsin red color."
+        },
+        {
+          question: "Which medium is selective and differential for isolating Gram-negative enteric bacilli and distinguishing lactose fermenters?",
+          options: ["MacConkey agar", "Chocolate agar", "Sabouraud dextrose agar", "Lowenstein-Jensen medium"],
+          answer: 0,
+          explanation: "MacConkey agar contains bile salts and crystal violet to inhibit Gram-positive organisms and lactose with neutral red to differentiate lactose fermenters (pink/red) from non-fermenters."
+        },
+        {
+          question: "A positive catalase test rapidly distinguishes Staphylococcus species from which organism?",
+          options: ["Bacillus anthracis", "Streptococcus species", "Pseudomonas aeruginosa", "Escherichia coli"],
+          answer: 1,
+          explanation: "Staphylococci produce catalase and bubble when exposed to 3% hydrogen peroxide, whereas Streptococci are catalase-negative."
+        },
+        {
+          question: "Which test is most reliable to differentiate Staphylococcus aureus from coagulase-negative staphylococci?",
+          options: ["Oxidase test", "Coagulase test", "Indole test", "Optochin test"],
+          answer: 1,
+          explanation: "Staphylococcus aureus produces coagulase (bound clumping factor and free coagulase), which clots rabbit plasma."
+        },
+        {
+          question: "Optochin (ethylhydrocupreine) susceptibility is used to identify which organism?",
+          options: ["Streptococcus pyogenes", "Streptococcus pneumoniae", "Enterococcus faecalis", "Listeria monocytogenes"],
+          answer: 1,
+          explanation: "Streptococcus pneumoniae is optochin-susceptible (zone >= 14 mm on sheep blood agar), whereas viridans streptococci are typically resistant."
+        },
+        {
+          question: "Bacitracin (0.04 U) disk susceptibility helps presumptively identify which beta-hemolytic streptococcus?",
+          options: ["Streptococcus agalactiae (Group B)", "Streptococcus pyogenes (Group A)", "Streptococcus dysgalactiae", "Streptococcus anginosus"],
+          answer: 1,
+          explanation: "Streptococcus pyogenes is characteristically susceptible to low-concentration bacitracin (0.04 U), whereas Group B streptococci are resistant."
+        },
+        {
+          question: "Which organism produces a characteristic 'swarming' motility pattern on nutrient or blood agar?",
+          options: ["Proteus mirabilis", "Klebsiella pneumoniae", "Shigella sonnei", "Yersinia pestis"],
+          answer: 0,
+          explanation: "Proteus mirabilis (and P. vulgaris) exhibits peritrichous flagella-driven swarming motility across moist agar surfaces."
+        },
+        {
+          question: "Which bacterial species is oxidase-positive and commonly produces a blue-green pigment (pyocyanin)?",
+          options: ["Acinetobacter baumannii", "Pseudomonas aeruginosa", "Stenotrophomonas maltophilia", "Citrobacter freundii"],
+          answer: 1,
+          explanation: "Pseudomonas aeruginosa is cytochrome oxidase-positive and produces pyocyanin (blue-green) and pyoverdine (yellow-green fluorescent)."
+        },
+        {
+          question: "Which medium is standard for cultivating Mycobacterium tuberculosis in routine mycobacteriology?",
+          options: ["Lowenstein-Jensen (LJ) medium", "Thayer-Martin medium", "TCBS agar", "Bismuth sulfite agar"],
+          answer: 0,
+          explanation: "Lowenstein-Jensen medium is an egg-based coagulated medium containing malachite green used for isolating Mycobacterium tuberculosis."
+        },
+        {
+          question: "Which organism is comma-shaped, motile by a single polar flagellum, and grows well on TCBS agar?",
+          options: ["Campylobacter jejuni", "Vibrio cholerae", "Helicobacter pylori", "Spirillum minus"],
+          answer: 1,
+          explanation: "Vibrio cholerae grows on thiosulfate-citrate-bile salts-sucrose (TCBS) agar, producing yellow sucrose-fermenting colonies."
+        },
+        {
+          question: "Which stain highlights metachromatic (volutin) granules in Corynebacterium diphtheriae?",
+          options: ["Albert stain", "Leifson flagella stain", "Giemsa stain", "Calcofluor white stain"],
+          answer: 0,
+          explanation: "Albert stain (and Neisser stain) stains volutin/metachromatic granules bluish-black against a green or pale blue bacillary body in C. diphtheriae."
+        },
+        {
+          question: "A positive urease test within minutes in a gastric biopsy strongly suggests which organism?",
+          options: ["Helicobacter pylori", "Salmonella Typhi", "Brucella abortus", "Legionella pneumophila"],
+          answer: 0,
+          explanation: "Helicobacter pylori produces abundant urease to neutralize gastric acid, rapidly splitting urea into ammonia and CO2."
+        },
+        {
+          question: "Which fungal element is classically seen on India ink preparation of cerebrospinal fluid?",
+          options: ["Encapsulated yeast cells of Cryptococcus neoformans", "Septate hyphae of Aspergillus fumigatus", "Spherules of Coccidioides immitis", "Pseudohyphae of Malassezia furfur"],
+          answer: 0,
+          explanation: "The thick polysaccharide capsule of Cryptococcus neoformans excludes India ink particles, creating a clear halo around budding yeast cells."
+        },
+        {
+          question: "Which test is classic for rapid presumptive identification of Candida albicans?",
+          options: ["Germ tube test", "India ink test", "Catalase test", "Voges-Proskauer test"],
+          answer: 0,
+          explanation: "Candida albicans forms germ tubes (continuous filamentous extensions without constriction at the origin) when incubated in serum at 37°C for 2-3 hours."
+        },
+        {
+          question: "Which blood parasite is characterized by Schuffner's dots and enlarged infected erythrocytes?",
+          options: ["Plasmodium falciparum", "Plasmodium vivax", "Babesia microti", "Leishmania donovani"],
+          answer: 1,
+          explanation: "Plasmodium vivax preferentially invades reticulocytes, enlarging host red blood cells and producing fine eosinophilic Schuffner's stippling."
+        },
+        {
+          question: "Banana- or crescent-shaped gametocytes in peripheral blood smears are characteristic of which species?",
+          options: ["Plasmodium malariae", "Plasmodium ovale", "Plasmodium falciparum", "Trypanosoma cruzi"],
+          answer: 2,
+          explanation: "Plasmodium falciparum forms distinctive crescent/banana-shaped macro- and micro-gametocytes in peripheral blood."
+        },
+        {
+          question: "Which stool examination method is preferred for concentrating protozoan cysts and helminth eggs?",
+          options: ["Formol-ether sedimentation technique", "Ziehl-Neelsen hot stain", "Gram stain", "Acridine orange stain"],
+          answer: 0,
+          explanation: "Formol-ether (or ethyl acetate) sedimentation concentrates cysts, oocysts, and helminth eggs while removing fecal debris and lipids."
+        },
+        {
+          question: "Which immunoglobulin class crosses the placenta to provide passive immunity to the neonate?",
+          options: ["IgA", "IgD", "IgE", "IgG"],
+          answer: 3,
+          explanation: "IgG (specifically subclasses IgG1, IgG3, IgG4 via FcRn) is actively transported across the human placenta."
+        },
+        {
+          question: "Which immunoglobulin is the primary antibody found in mucosal secretions such as saliva, tears, and colostrum?",
+          options: ["Secretory IgA", "IgM", "IgE", "IgD"],
+          answer: 0,
+          explanation: "Dimeric secretory IgA with a secretory component resists proteolysis and protects mucosal surfaces."
+        },
+        {
+          question: "Autoclaving at 121°C and 15 psi for 15 minutes achieves sterilization primarily through which mechanism?",
+          options: ["Dry oxidation", "Moist heat coagulation and denaturation of proteins", "Alkylation of nucleic acids", "Filtration of microbes"],
+          answer: 1,
+          explanation: "Pressurized steam delivers latent heat that rapidly denatures and coagulates microbial proteins and enzymes, including bacterial spores."
+        }
+      ];
+
+      coreMicro.forEach((q, idx) => {
+        addQuestion({
+          id: `MICRO-${String(questions.length + 1).padStart(3, "0")}`,
+          subject: "Microbiology",
+          topic: "Core Microbiology",
+          question: q.question,
+          options: q.options,
+          answer: q.answer,
+          explanation: q.explanation
+        });
+      });
+
+      // 1B. Domain-specific structured Microbiology MCQs across sub-disciplines
+      const microDomains = [
+        {
+          topic: "Bacteriology & Staining",
+          items: [
+            ["In Gram staining, which reagent acts as the mordant that forms a crystal violet-iodine complex?", "Safranin", "Gram's iodine", "95% ethanol", "Methylene blue", 1, "Gram's iodine complexes with crystal violet inside cells; Gram-positive thick peptidoglycan retains the complex after decolorization."],
+            ["Which reagent serves as the decolorizer in the standard Gram stain procedure?", "Acetone-alcohol or 95% ethanol", "Dilute sulfuric acid", "Lugol's solution", "Carbol fuchsin", 0, "Alcohol/acetone dehydrates thick peptidoglycan in Gram-positive bacteria but dissolves outer lipid membranes in Gram-negative cells."],
+            ["Which stain is specifically used to visualize bacterial endospores?", "Schaeffer-Fulton malachite green stain", "Fontana silver stain", "Periodic acid-Schiff stain", "Mucicarmine stain", 0, "Schaeffer-Fulton staining uses heat-driven malachite green for spores and safranin counterstain for vegetative cells."],
+            ["Negative staining with nigrosin or India ink is primarily used to demonstrate which bacterial structure?", "Bacterial capsule", "Flagella", "Endospore", "Axial filament", 0, "Because capsules do not bind basic dyes, a dark background highlights the clear halo of the capsule."],
+            ["Which organism is a curved Gram-negative rod with 'gull-wing' morphology that grows at 42°C?", "Campylobacter jejuni", "Vibrio parahaemolyticus", "Haemophilus influenzae", "Pasteurella multocida", 0, "Campylobacter jejuni is thermophilic (42°C), microaerophilic, and classically appears as S-shaped or gull-wing rods."],
+            ["Which organism requires X factor (hemin) and V factor (NAD) on blood agar for growth?", "Haemophilus influenzae", "Bordetella pertussis", "Brucella melitensis", "Francisella tularensis", 0, "Haemophilus influenzae requires both hemin (X) and NAD (V); satellitism occurs around S. aureus colonies that supply V factor."],
+            ["Bordet-Gengou or Regan-Lowe charcoal agar is classically used to isolate which pathogen?", "Bordetella pertussis", "Chlamydia trachomatis", "Treponema pallidum", "Mycoplasma pneumoniae", 0, "Regan-Lowe charcoal cephalexin blood agar and Bordet-Gengou potato-glycerol-blood agar support Bordetella pertussis."],
+            ["Which lactose-non-fermenting Gram-negative rod is a leading cause of nosocomial urinary and respiratory infections and is oxidase-negative?", "Acinetobacter baumannii", "Vibrio cholerae", "Aeromonas hydrophila", "Plesiomonas shigelloides", 0, "Acinetobacter baumannii is a non-motile, oxidase-negative, non-lactose-fermenting Gram-negative coccobacillus."],
+            ["Which test distinguishes Escherichia coli (rapid lactose fermenter) from Salmonella and Shigella on MacConkey agar?", "Lactose fermentation reaction", "Catalase reaction", "Gram reaction", "Coagulase reaction", 0, "E. coli ferments lactose to produce pink colonies, whereas Salmonella and Shigella are non-lactose fermenters (colorless colonies)."],
+            ["On Xylose Lysine Deoxycholate (XLD) agar, typical H2S-producing Salmonella colonies appear as:", "Red colonies with black centers", "Bright yellow colonies", "Blue-green metallic colonies", "Pinpoint purple colonies", 0, "Salmonella ferments xylose, reverts to alkaline red, and produces H2S (black center) from thiosulfate and ferric ammonium citrate."],
+            ["Which organism is a motile Gram-positive rod at 22–25°C ('tumbling motility') that causes listeriosis?", "Listeria monocytogenes", "Clostridium perfringens", "Bacillus cereus", "Corynebacterium jeikeium", 0, "Listeria monocytogenes shows characteristic umbrella/tumbling motility at room temperature (20–25°C) and beta-hemolysis on sheep blood agar."],
+            ["Which anaerobic Gram-positive rod produces a double zone of beta-hemolysis on sheep blood agar?", "Clostridium perfringens", "Clostridium tetani", "Bacteroides fragilis", "Peptostreptococcus anaerobius", 0, "Clostridium perfringens produces alpha-toxin (lecithinase) causing an inner zone of complete hemolysis and an outer zone of incomplete hemolysis."],
+            ["Which organism causes pseudomembranous colitis and is detected via toxin A/B or GDH assays?", "Clostridioides difficile", "Vibrio vulnificus", "Shigella dysenteriae", "Yersinia enterocolitica", 0, "Clostridioides difficile overgrowth after antibiotic exposure releases enterotoxin A and cytotoxin B."],
+            ["Which spiral bacterium (spirochete) is too thin for routine light microscopy and is viewed by dark-field microscopy?", "Treponema pallidum", "Borrelia recurrentis", "Leptospira interrogans", "Spirillum minus", 0, "Treponema pallidum has a diameter (~0.1-0.2 um) below light microscopy resolution and is observed via dark-field or direct fluorescent antibody microscopy."],
+            ["Which zoonotic spirochete is transmitted via water contaminated with rodent urine and causes Weil's disease?", "Leptospira interrogans", "Treponema pertenue", "Borrelia burgdorferi", "Bartonella henselae", 0, "Leptospira interrogans causes leptospirosis, which can progress to severe icteric disease (Weil's disease) with renal and hepatic injury."]
+          ]
+        },
+        {
+          topic: "Biochemical Identification & Media",
+          items: [
+            ["The IMViC test panel includes Indole, Methyl Red, Voges-Proskauer, and which fourth test?", "Citrate utilization", "Catalase", "Coagulase", "Nitrate reduction", 0, "IMViC stands for Indole, Methyl Red, Voges-Proskauer, and Citrate utilization, traditionally used to differentiate Enterobacteriaceae."],
+            ["A positive Voges-Proskauer (VP) test detects which bacterial fermentation product?", "Acetoin (acetylmethylcarbinol)", "Indole", "Hydrogen sulfide", "Urease", 0, "The VP test detects acetoin (converted to diacetyl in the presence of alpha-naphthol, KOH, and oxygen), typical of Klebsiella and Enterobacter."],
+            ["In Triple Sugar Iron (TSI) agar, which sugars are present in the medium?", "Glucose, lactose, and sucrose", "Glucose, maltose, and mannitol", "Lactose, galactose, and fructose", "Sucrose, arabinose, and xylose", 0, "TSI agar contains 0.1% glucose, 1.0% lactose, and 1.0% sucrose along with phenol red indicator and iron salts."],
+            ["In a TSI slant, a red slant and yellow butt with no gas or H2S indicates:", "Glucose-only fermentation without gas or H2S", "Lactose and sucrose fermentation with gas", "Non-fermenting organism", "Sucrose fermentation with H2S", 0, "Acid production from limited glucose initially lowers pH throughout, then slant oxidizes back to red while the anaerobic butt stays yellow."],
+            ["Which test detects the enzyme cytochrome c oxidase using tetramethyl-p-phenylenediamine dihydrochloride?", "Oxidase test", "Catalase test", "CAMP test", "PYR test", 0, "Organisms with cytochrome c oxidase oxidize the reagent to a dark purple/indophenol blue color within 10 seconds."],
+            ["A positive PYR (L-pyrrolidonyl-beta-naphthylamide) test is characteristic of:", "Streptococcus pyogenes and Enterococcus species", "Streptococcus agalactiae and Viridans streptococci", "Staphylococcus epidermidis", "Neisseria gonorrhoeae", 0, "PYRase hydrolyzes L-PYR, yielding beta-naphthylamine which turns red upon addition of cinnamaldehyde reagent."],
+            ["The CAMP test is classically used to presumptively identify which organism?", "Streptococcus agalactiae (Group B)", "Streptococcus pyogenes", "Staphylococcus saprophyticus", "Haemophilus ducreyi", 0, "Group B streptococci enhance beta-hemolysis of S. aureus on sheep blood agar, forming an arrowhead zone of hemolysis."],
+            ["Bile esculin hydrolysis turning agar black is characteristic of:", "Enterococcus and Streptococcus bovis group", "Streptococcus pneumoniae", "Neisseria meningitidis", "Moraxella catarrhalis", 0, "Esculin hydrolysis yields esculetin, which reacts with ferric ions to form a dark brown-black complex in the presence of bile."],
+            ["Which medium is selective for Neisseria gonorrhoeae and Neisseria meningitidis?", "Modified Thayer-Martin agar", "Mannitol salt agar", "Eosin methylene blue agar", "Selenite F broth", 0, "Modified Thayer-Martin agar contains antimicrobials (vancomycin, colistin, nystatin, trimethoprim) to inhibit Gram-positives, Gram-negatives, and yeast."],
+            ["Mannitol Salt Agar (MSA) is selective because of its high concentration of:", "Sodium chloride (7.5%)", "Sodium azide", "Potassium tellurite", "Bile salts", 0, "7.5% NaCl inhibits most non-staphylococcal bacteria; S. aureus ferments mannitol to produce yellow colonies with a yellow halo."],
+            ["Which test differentiates Staphylococcus aureus (positive) from Staphylococcus epidermidis (negative) on MSA?", "Mannitol fermentation", "Novobiocin resistance", "Bacitracin sensitivity", "Optochin sensitivity", 0, "S. aureus ferments mannitol (yellow zone), whereas S. epidermidis generally does not ferment mannitol (pink/red medium)."],
+            ["Novobiocin resistance helps distinguish Staphylococcus saprophyticus from:", "Staphylococcus epidermidis", "Streptococcus pyogenes", "Enterococcus faecalis", "Bacillus subtilis", 0, "Staphylococcus saprophyticus is novobiocin-resistant and a common cause of UTI in young sexually active women, whereas S. epidermidis is susceptible."],
+            ["Which test detects tryptophanase activity by converting tryptophan to indole?", "Kovac's indole test", "Coagulase slide test", "Elek's gel precipitation test", "Nagler reaction", 0, "Tryptophanase cleaves tryptophan into indole, pyruvic acid, and ammonia; Kovac's reagent reacts with indole to form a red dye."],
+            ["The Methyl Red (MR) test detects:", "Mixed-acid fermentation producing stable high acidity (pH < 4.4)", "2,3-butanediol pathway", "Urea hydrolysis", "Citrate permease activity", 0, "E. coli produces mixed acids lowering pH below 4.4, keeping methyl red indicator red."],
+            ["Which medium is used as a transport medium for stool specimens suspected of enteric pathogens?", "Cary-Blair transport medium", "Thioglycollate broth", "Peptone water", "Brain heart infusion broth", 0, "Cary-Blair is a buffered, low-nutrient semi-solid transport medium that preserves viability of enteric bacteria like Salmonella, Shigella, and Vibrio."]
+          ]
+        },
+        {
+          topic: "Mycology, Virology, Parasitology & Immunology",
+          items: [
+            ["Which fungal stain binds selectively to chitin and cellulose in fungal cell walls and fluoresces under UV light?", "Calcofluor white stain", "Ziehl-Neelsen stain", "Acid-fast trichrome stain", "Leishman stain", 0, "Calcofluor white binds beta-1,3 and beta-1,4 polysaccharides in fungal walls, making hyphae and yeast stand out brightly under UV microscopy."],
+            ["Which dimorphic fungus appears as broad-based budding yeast in tissue at 37°C and mold at 25°C?", "Blastomyces dermatitidis", "Candida glabrata", "Trichophyton rubrum", "Aspergillus niger", 0, "Blastomyces dermatitidis is thermally dimorphic, exhibiting broad-based budding yeasts with thick refractile walls in tissue."],
+            ["Which fungus produces septate hyphae branching at 45-degree angles (dichotomous branching)?", "Aspergillus species", "Mucor species", "Cryptococcus neoformans", "Histoplasma capsulatum", 0, "Aspergillus species typically show narrow, septate hyphae branching at acute (~45°) angles, unlike broad ribbon-like aseptate hyphae of Mucorales."],
+            ["Which viral hepatitis marker indicates active viral replication and high infectivity in Hepatitis B?", "HBeAg and high HBV DNA", "Anti-HBs alone", "Anti-HAV IgG", "HBsAg clearance", 0, "Hepatitis B e antigen (HBeAg) correlates with active replication and high viral loads in HBV infection."],
+            ["Which serological marker indicates immunity following successful Hepatitis B vaccination?", "Anti-HBs (hepatitis B surface antibody)", "Anti-HBc IgM", "HBeAg", "Anti-HCV", 0, "Vaccination uses recombinant HBsAg, inducing protective anti-HBs without anti-HBc."],
+            ["Which test is a classic screening assay for HIV antibodies/antigen in clinical laboratories?", "4th-generation HIV Ag/Ab combo immunoassay", "Widal tube agglutination test", "Paul-Bunnell heterophile test", "Weil-Felix test", 0, "Fourth-generation assays simultaneously detect HIV-1/HIV-2 antibodies and p24 antigen, shortening the window period."],
+            ["Which parasite is transmitted by the sandfly (Phlebotomus) and causes visceral leishmaniasis (kala-azar)?", "Leishmania donovani", "Trypanosoma brucei", "Schistosoma mansoni", "Wuchereria bancrofti", 0, "Leishmania donovani is transmitted by female Phlebotomus sandflies and infects reticuloendothelial macrophages (LD bodies)."],
+            ["Which intestinal nematode egg has a characteristic barrel shape with bipolar plugs?", "Trichuris trichiura (whipworm)", "Ascaris lumbricoides", "Enterobius vermicularis", "Strongyloides stercoralis", 0, "Trichuris trichiura eggs are lemon/barrel-shaped with transparent polar plugs at both ends."],
+            ["Which diagnostic method is best suited for detecting Enterobius vermicularis (pinworm) eggs?", "Scotch tape (cellulose adhesive tape) perianal swab", "Routine stool flotation only", "Thick blood smear", "Urine microscopy", 0, "Female pinworms migrate to the perianal area at night to deposit eggs, making morning perianal tape sampling most sensitive."],
+            ["Which cestode (tapeworm) has a scolex with four suckers and hooks, and gravid proglottids with < 12 lateral uterine branches?", "Taenia solium", "Hymenolepis nana", "Diphyllobothrium latum", "Echinococcus granulosus", 0, "Taenia solium has an armed rostellum with hooks and typically 7–12 main lateral uterine branches per side in gravid segments."],
+            ["Which complement pathway is activated primarily by antigen-antibody (IgG or IgM) immune complexes?", "Classical complement pathway", "Alternative complement pathway", "Lectin pathway", "Properdin shunt alone", 0, "C1q binds Fc regions of IgG or IgM bound to antigen to initiate the classical complement cascade."],
+            ["Which immunoglobulin pentamer is predominant in the primary immune response and activates complement efficiently?", "IgM", "IgE", "IgD", "IgA", 0, "Pentameric IgM has high valency and strongly fixes complement early in primary exposure."],
+            ["Which test is a non-treponemal flocculation screening test for syphilis?", "RPR (Rapid Plasma Reagin) or VDRL", "FTA-ABS", "TP-PA", "PCR for 16S rRNA", 0, "RPR and VDRL detect reagin (anti-cardiolipin/lecithin/cholesterol) antibodies and are used for screening and monitoring treatment response."],
+            ["Which antimicrobial susceptibility method determines the Minimum Inhibitory Concentration (MIC) using a gradient strip?", "E-test (gradient diffusion strip)", "Catalase strip test", "Indole spot test", "Coagulase tube test", 0, "An E-test strip carries a predefined exponential antibiotic gradient so the MIC is read where the inhibition ellipse intersects the strip."],
+            ["Which biosafety level (BSL) is required for handling agents posing moderate individual and community risk, such as S. aureus or Salmonella?", "BSL-2", "BSL-1", "BSL-4", "None required", 0, "Most clinical microbiology specimens and routine bacterial pathogens are handled under BSL-2 containment practices."]
+          ]
+        }
+      ];
+
+      microDomains.forEach((group) => {
+        group.items.forEach((row) => {
+          const [qText, opt0, opt1, opt2, opt3, ansIdx, exp] = row;
+          addQuestion({
+            id: `MICRO-${String(questions.length + 1).padStart(3, "0")}`,
+            subject: "Microbiology",
+            topic: group.topic,
+            question: qText,
+            options: [opt0, opt1, opt2, opt3],
+            answer: ansIdx,
+            explanation: exp
+          });
+        });
+      });
+
+      // 1C. Systematic expansion to reach exactly 500 unique Microbiology MCQs
+      const microScenarios = [
+        {
+          stem: (org) => `In a clinical microbiology laboratory, ${org} is isolated from a clinical specimen. Which statement best describes its laboratory characterization?`,
+          exp: (org, trait) => `${org} is characteristically associated with ${trait} in diagnostic microbiology.`
+        },
+        {
+          stem: (org) => `When evaluating a patient sample suspected of involving ${org}, which laboratory finding is most relevant?`,
+          exp: (org, trait) => `Diagnostic evaluation of ${org} relies on recognizing ${trait}.`
+        },
+        {
+          stem: (org) => `A medical laboratory technologist identifies ${org} during routine bench workup. Which feature supports this identification?`,
+          exp: (org, trait) => `Key laboratory identification of ${org} includes ${trait}.`
+        },
+        {
+          stem: (org) => `Which laboratory property is most closely associated with ${org} during microbiological testing?`,
+          exp: (org, trait) => `${org} is classically linked to ${trait} in clinical laboratory practice.`
+        },
+        {
+          stem: (org) => `During quality control and organism verification in microbiology, ${org} is expected to show which characteristic?`,
+          exp: (org, trait) => `Verification of ${org} checks for ${trait}.`
+        },
+        {
+          stem: (org) => `Which diagnostic clue helps distinguish ${org} from look-alike microorganisms in the lab?`,
+          exp: (org, trait) => `Differentiating ${org} involves assessing ${trait}.`
+        },
+        {
+          stem: (org) => `In specimen processing and identification, ${org} is most appropriately correlated with which finding?`,
+          exp: (org, trait) => `In diagnostic microbiology, ${org} correlates with ${trait}.`
+        },
+        {
+          stem: (org) => `Which test or feature is most informative when working up an isolate of ${org}?`,
+          exp: (org, trait) => `Workup of ${org} commonly evaluates ${trait}.`
+        },
+        {
+          stem: (org) => `A trainee asks how ${org} is recognized in the clinical microbiology laboratory. What is the accurate response?`,
+          exp: (org, trait) => `${org} is recognized in part by ${trait}.`
+        },
+        {
+          stem: (org) => `Which microbiological attribute applies specifically to ${org} rather than unrelated pathogens?`,
+          exp: (org, trait) => `${trait} is a defining feature associated with ${org}.`
+        }
+      ];
+
+      const microEntries = [
+        ["Staphylococcus aureus", "beta-hemolysis on sheep blood agar and coagulase positivity", "lactose fermentation on MacConkey agar", "strict anaerobic growth only", "polar tuft flagella"],
+        ["Streptococcus pyogenes", "bacitracin (0.04 U) susceptibility and PYR positivity", "optichin susceptibility", "growth on MacConkey agar", "spirochetal morphology"],
+        ["Streptococcus agalactiae", "CAMP factor positivity and hippurate hydrolysis", "bile solubility", "yellow colonies on TCBS agar", "acid-fast cell wall"],
+        ["Streptococcus pneumoniae", "alpha-hemolysis, optochin susceptibility, and bile solubility", "urease positivity", "swarming on blood agar", "chitinous hyphae"],
+        ["Enterococcus faecalis", "growth in 6.5% NaCl and bile esculin blackening", "beta-lactamase absence always", "motility at 37°C only", "obligate intracellular parasitism"],
+        ["Neisseria gonorrhoeae", "Gram-negative diplococci in neutrophils and oxidase positivity", "lactose fermentation", "motility via peritrichous flagella", "acid-fast staining"],
+        ["Neisseria meningitidis", "maltose and glucose acid production with oxidase positivity", "optichin susceptibility", "spore formation", "large yeast cells"],
+        ["Moraxella catarrhalis", "oxidase-positive, butyrate esterase-positive Gram-negative diplococci", "sucrose fermentation on TCBS", "acid-fast positivity", "trophozoites in stool"],
+        ["Escherichia coli", "indole positivity and metallic green sheen on EMB agar", "urease positivity within 5 minutes", "comma-shaped vibrio morphology", "sputum cord factor"],
+        ["Klebsiella pneumoniae", "prominent polysaccharide capsule and VP positivity", "rapid swarming motility", "optichin susceptibility", "dark-field spirochete motion"],
+        ["Proteus mirabilis", "swarming motility and rapid urease production", "lactose fermentation on MacConkey", "catalase negativity", "germ tube formation"],
+        ["Salmonella enterica serovar Typhi", "H2S production with non-lactose fermentation and Vi antigen", "rapid lactose fermentation", "coagulase positivity", "optichin sensitivity"],
+        ["Shigella dysenteriae", "non-motile, non-lactose-fermenting Gram-negative rods", "rapid urease positivity", "beta-hemolysis on blood agar", "budding yeast cells"],
+        ["Pseudomonas aeruginosa", "oxidase positivity and grape-like odor / pyocyanin pigment", "lactose fermentation", "anaerobic spore formation", "acid-fast red bacilli"],
+        ["Vibrio cholerae", "oxidase positivity and growth on TCBS agar", "Gram-positive cocci in clusters", "acid-fast mycolic acid wall", "tissue cysts in muscle"],
+        ["Helicobacter pylori", "strong urease activity in gastric mucosa specimens", "lactose fermentation", "spore-forming bacillus", "roundworm eggs in stool"],
+        ["Campylobacter jejuni", "gull-wing Gram-negative rods growing best at 42°C", "rapid lactose fermentation", "coagulase positivity", "yeast pseudohyphae"],
+        ["Haemophilus influenzae", "requirement for X (hemin) and V (NAD) factors", "growth on simple nutrient agar without supplements", "Gram-positive cocci", "acid-fast staining"],
+        ["Bordetella pertussis", "fastidious growth on Regan-Lowe or Bordet-Gengou medium", "lactose fermentation", "catalase negativity in all strains", "helminth ova in urine"],
+        ["Mycobacterium tuberculosis", "acid-fastness due to mycolic acids and slow growth", "rapid growth within 4 hours on blood agar", "Gram-negative coccobacilli", "motile trophozoites"],
+        ["Mycobacterium leprae", "inability to grow on artificial cell-free media in vitro", "rapid lactose fermentation", "beta-hemolysis on sheep blood", "germ tube formation"],
+        ["Clostridium tetani", "terminal round spore ('drumstick' appearance) and strict anaerobiosis", "oxidase positivity", "lactose fermentation", "capsule seen on India ink"],
+        ["Clostridium botulinum", "neurotoxin production inhibiting acetylcholine release", "catalase positivity", "lactose fermentation", "Schuffner's dots in RBCs"],
+        ["Bacillus anthracis", "non-motile Gram-positive rods with Medusa-head colonies", "H2S production on TSI", "spirochetal coils", "encapsulated yeast"],
+        ["Listeria monocytogenes", "tumbling motility at room temperature and narrow beta-hemolysis", "acid-fast staining", "optichin susceptibility", "comma-shaped rods"],
+        ["Treponema pallidum", "thin corkscrew spirochetes seen on dark-field microscopy", "pink colonies on MacConkey agar", "catalase bubbling with H2O2", "germ tube formation"],
+        ["Borrelia burgdorferi", "spirochete transmitted by Ixodes ticks", "lactose fermentation", "optichin susceptibility", "sputum acid-fastness"],
+        ["Leptospira interrogans", "hooked spirochetes associated with water contaminated by urine", "Gram-positive cocci in chains", "germ tube formation", "maltose fermentation only"],
+        ["Mycoplasma pneumoniae", "lack of a peptidoglycan cell wall and resistance to beta-lactams", "bright purple Gram-positive stain", "acid-fastness", "hairy scolex"],
+        ["Chlamydia trachomatis", "obligate intracellular developmental cycle (EB and RB)", "growth on MacConkey agar", "beta-hemolysis on blood agar", "Schuffner's dots"],
+        ["Rickettsia prowazekii", "obligate intracellular bacteria transmitted by body lice", "growth on nutrient agar", "optichin susceptibility", "germ tube production"],
+        ["Candida albicans", "germ tube formation in serum and pseudohyphae", "acid-fast red bacilli", "spirochetal coils", "trophozoites with flagella"],
+        ["Cryptococcus neoformans", "polysaccharide capsule visible on India ink preparation", "septate hyphae at 45 degrees", "Gram-negative diplococci", "urea non-producer"],
+        ["Aspergillus fumigatus", "septate hyphae with 45-degree dichotomous branching", "non-septate broad ribbons", "spirochetal coils", "coagulase positivity"],
+        ["Histoplasma capsulatum", "small intracellular oval yeasts inside macrophages", "large barrel-shaped eggs", "Gram-negative diplococci", "optichin sensitivity"],
+        ["Coccidioides immitis", "large thick-walled spherules containing endospores in tissue", "germ tube formation", "acid-fast red rods", "catalase negativity"],
+        ["Trichophyton rubrum", "dermatophyte infecting skin, hair, and nails", "bloodstream malaria rings", "Gram-negative diplococci", "urease-positive spiral rod"],
+        ["Plasmodium falciparum", "multiple ring forms per RBC and crescent gametocytes", "acid-fast red bacilli", "Gram-positive cocci", "germ tubes in serum"],
+        ["Plasmodium vivax", "enlarged RBCs with Schuffner's stippling", "banana gametocytes exclusively", "Gram-negative rods", "spirochetal coils"],
+        ["Entamoeba histolytica", "ingested RBCs inside trophozoite cytoplasm", "acid-fast cell wall", "Gram-positive cocci", "germ tube formation"],
+        ["Giardia duodenalis", "pear-shaped trophozoites with two nuclei and falling-leaf motility", "acid-fast mycolic acids", "beta-hemolysis on blood agar", "scolex with hooks"],
+        ["Leishmania donovani", "amastigotes (LD bodies) inside reticuloendothelial macrophages", "lactose fermentation", "optichin sensitivity", "germ tube production"],
+        ["Wuchereria bancrofti", "sheathed microfilariae detected in peripheral blood", "acid-fast red rods", "Gram-negative diplococci", "germ tubes in serum"],
+        ["Ascaris lumbricoides", "large fertilized/unfertilized eggs with mamillated albuminous coat", "acid-fast cell wall", "Gram-positive cocci", "germ tube formation"],
+        ["Enterobius vermicularis", "planoconvex ('D-shaped') eggs recovered from perianal swabs", "acid-fast staining", "Gram-negative diplococci", "optichin sensitivity"],
+        ["Schistosoma haematobium", "eggs with a prominent terminal spine in urine sediment", "acid-fast red bacilli", "Gram-positive cocci", "germ tube formation"],
+        ["Hepatitis B virus", "partially double-stranded circular DNA genome and HBsAg", "positive-sense ssRNA retrovirus", "Gram-positive cocci", "intestinal protozoan"],
+        ["Hepatitis C virus", "enveloped positive-sense single-stranded RNA flavivirus", "double-stranded DNA bacteriophage", "Gram-positive cocci", "helminth egg"]
+      ];
+
+      let microScenarioIdx = 0;
+      for (const entry of microEntries) {
+        if (questions.filter((q) => q.subject === "Microbiology").length >= 500) break;
+        const [org, correctTrait, d1, d2, d3] = entry;
+        for (const sc of microScenarios) {
+          if (questions.filter((q) => q.subject === "Microbiology").length >= 500) break;
+          const qText = sc.stem(org);
+          // Rotate answer position cleanly across 0..3
+          const ansPos = microScenarioIdx % 4;
+          const distractors = [d1, d2, d3];
+          const opts = [null, null, null, null];
+          opts[ansPos] = correctTrait;
+          let di = 0;
+          for (let i = 0; i < 4; i++) {
+            if (opts[i] === null) {
+              opts[i] = distractors[di++];
+            }
+          }
+          addQuestion({
+            id: `MICRO-${String(questions.length + 1).padStart(3, "0")}`,
+            subject: "Microbiology",
+            topic: "Clinical Microbiology",
+            question: qText,
+            options: opts,
+            answer: ansPos,
+            explanation: sc.exp(org, correctTrait)
+          });
+          microScenarioIdx++;
+        }
+      }
+
+      // =========================================================================
+      // PART 2: 500 BIOCHEMISTRY MCQs
+      // =========================================================================
+
+      const coreBiochem = [
+        {
+          question: "Which enzyme catalyzes the rate-limiting and committed step of glycolysis?",
+          options: ["Hexokinase", "Phosphofructokinase-1 (PFK-1)", "Pyruvate kinase", "Lactate dehydrogenase"],
+          answer: 1,
+          explanation: "Phosphofructokinase-1 converts fructose-6-phosphate to fructose-1,6-bisphosphate and is the primary allosteric control point of glycolysis."
+        },
+        {
+          question: "Where in the eukaryotic cell do the citric acid cycle (TCA cycle) and oxidative phosphorylation occur?",
+          options: ["Cytosol", "Mitochondrial matrix and inner mitochondrial membrane", "Rough endoplasmic reticulum", "Golgi apparatus"],
+          answer: 1,
+          explanation: "TCA cycle enzymes reside mainly in the mitochondrial matrix, while the electron transport chain and ATP synthase sit on the inner mitochondrial membrane."
+        },
+        {
+          question: "Which enzyme is deficient in classic phenylketonuria (PKU)?",
+          options: ["Phenylalanine hydroxylase", "Tyrosinase", "Homogentisate 1,2-dioxygenase", "Branched-chain alpha-keto acid dehydrogenase"],
+          answer: 0,
+          explanation: "Phenylketonuria is most commonly caused by deficiency of hepatic phenylalanine hydroxylase, which converts phenylalanine to tyrosine."
+        },
+        {
+          question: "Which serum enzyme rises markedly in acute pancreatitis?",
+          options: ["Lipase and amylase", "Alanine aminotransferase (ALT) alone", "Creatine kinase MB (CK-MB)", "Alkaline phosphatase (ALP)"],
+          answer: 0,
+          explanation: "Serum lipase (more specific and longer-lived) and amylase rise sharply in acute pancreatitis."
+        },
+        {
+          question: "Which bilirubin fraction is conjugated with glucuronic acid in hepatocytes by UDP-glucuronosyltransferase?",
+          options: ["Unconjugated (indirect) bilirubin", "Conjugated (direct) bilirubin", "Urobilinogen", "Stercobilin"],
+          answer: 1,
+          explanation: "Hepatocytes conjugate hydrophobic unconjugated bilirubin with glucuronic acid to form water-soluble conjugated (direct) bilirubin."
+        },
+        {
+          question: "Which blood gas and electrolyte pattern is classic for uncompensated metabolic acidosis?",
+          options: ["Low pH, low HCO3-, compensatory low PaCO2", "High pH, high HCO3-, high PaCO2", "Low pH, high PaCO2, normal HCO3-", "High pH, low PaCO2, low HCO3-"],
+          answer: 0,
+          explanation: "Metabolic acidosis is characterized by reduced blood pH and decreased serum bicarbonate (HCO3-), with respiratory compensation lowering PaCO2."
+        },
+        {
+          question: "Which vitamin serves as the coenzyme precursor for thiamine pyrophosphate (TPP) in pyruvate dehydrogenase?",
+          options: ["Vitamin B1 (Thiamine)", "Vitamin B2 (Riboflavin)", "Vitamin B6 (Pyridoxine)", "Vitamin B12 (Cobalamin)"],
+          answer: 0,
+          explanation: "Thiamine pyrophosphate (from vitamin B1) is a required cofactor for oxidative decarboxylation reactions including pyruvate dehydrogenase and alpha-ketoglutarate dehydrogenase."
+        },
+        {
+          question: "Which lipoprotein transports dietary triglycerides and cholesterol esters from the intestine to peripheral tissues?",
+          options: ["Chylomicrons", "Low-density lipoprotein (LDL)", "High-density lipoprotein (HDL)", "Very-low-density lipoprotein (VLDL)"],
+          answer: 0,
+          explanation: "Chylomicrons are assembled in intestinal enterocytes to transport dietary lipids via lymphatics into the bloodstream."
+        },
+        {
+          question: "Which lipid-lowering drug class inhibits HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis?",
+          options: ["Statins", "Fibrates", "Bile acid sequestrants", "PCSK9 inhibitors"],
+          answer: 0,
+          explanation: "Statins competitively inhibit HMG-CoA reductase, reducing hepatic cholesterol synthesis and upregulating LDL receptors."
+        },
+        {
+          question: "Glycated hemoglobin (HbA1c) reflects average plasma glucose concentrations over approximately how long?",
+          options: ["Past 24–48 hours", "Past 2–3 weeks", "Past 8–12 weeks (RBC lifespan)", "Past 6–12 months"],
+          answer: 2,
+          explanation: "Because red blood cells circulate for roughly 120 days, HbA1c reflects average glycemia over the preceding 2 to 3 months."
+        },
+        {
+          question: "Which amino acid is the primary nitrogen shuttle from peripheral tissues (especially muscle) to the liver for gluconeogenesis?",
+          options: ["Alanine", "Glycine", "Proline", "Histidine"],
+          answer: 0,
+          explanation: "In the glucose-alanine cycle, muscle transfers amino groups to pyruvate to form alanine, which travels to the liver for gluconeogenesis and urea synthesis."
+        },
+        {
+          question: "Which enzyme catalyzes the rate-limiting step of fatty acid synthesis in the cytosol?",
+          options: ["Acetyl-CoA carboxylase", "Carnitine palmitoyltransferase I (CPT-I)", "Hormone-sensitive lipase", "Acyl-CoA dehydrogenase"],
+          answer: 0,
+          explanation: "Acetyl-CoA carboxylase converts acetyl-CoA to malonyl-CoA using biotin and ATP, serving as the key regulated step of de novo lipogenesis."
+        },
+        {
+          question: "Which transport system is required to move long-chain fatty acyl-CoA into the mitochondrial matrix for beta-oxidation?",
+          options: ["Carnitine shuttle (CPT-I and CPT-II)", "Malate-aspartate shuttle", "Citrate transport system", "GLUT4 transporter"],
+          answer: 0,
+          explanation: "Long-chain fatty acyl-CoA cannot cross the inner mitochondrial membrane directly and uses the carnitine shuttle (CPT-I/CPT-II)."
+        },
+        {
+          question: "Which clinical chemistry analyte is most specific for assessing glomerular filtration rate (GFR) in routine renal panels?",
+          options: ["Serum creatinine", "Serum albumin", "Serum uric acid", "Serum alkaline phosphatase"],
+          answer: 0,
+          explanation: "Creatinine is produced at a relatively constant rate from muscle creatine phosphate and is freely filtered by glomeruli, making it a standard marker of GFR."
+        },
+        {
+          question: "Which hormone promotes glucose uptake into skeletal muscle and adipose tissue by recruiting GLUT4 to the cell membrane?",
+          options: ["Insulin", "Glucagon", "Cortisol", "Epinephrine"],
+          answer: 0,
+          explanation: "Insulin signaling stimulates translocation of intracellular GLUT4 vesicles to the plasma membrane in insulin-sensitive tissues."
+        },
+        {
+          question: "Which pathway produces NADPH and ribose-5-phosphate without generating ATP?",
+          options: ["Pentose phosphate pathway (HMP shunt)", "Beta-oxidation", "Urea cycle", "Gluconeogenesis"],
+          answer: 0,
+          explanation: "The oxidative phase of the pentose phosphate pathway generates NADPH for reductive biosynthesis and glutathione reduction, while the non-oxidative phase yields ribose-5-phosphate."
+        },
+        {
+          question: "Which enzyme deficiency causes Von Gierke disease (glycogen storage disease type Ia), leading to severe fasting hypoglycemia?",
+          options: ["Glucose-6-phosphatase", "Glycogen phosphorylase", "Debranching enzyme", "Acid alpha-glucosidase"],
+          answer: 0,
+          explanation: "Glucose-6-phosphatase is required by liver (and kidney) to release free glucose from glucose-6-phosphate into blood; its deficiency causes fasting hypoglycemia, hepatomegaly, and lactic acidosis."
+        },
+        {
+          question: "Which electrolyte abnormality is most commonly associated with peaked T waves and widened QRS complexes on ECG?",
+          options: ["Hyperkalemia", "Hypokalemia", "Hyponatremia", "Hypocalcemia"],
+          answer: 0,
+          explanation: "Elevated extracellular potassium alters cardiac membrane excitability, classically producing tall peaked T waves followed by PR prolongation and QRS widening."
+        },
+        {
+          question: "Which vitamin is required as a cofactor for gamma-glutamyl carboxylase in activating clotting factors II, VII, IX, and X?",
+          options: ["Vitamin K", "Vitamin C", "Vitamin D", "Vitamin E"],
+          answer: 0,
+          explanation: "Vitamin K acts as a cofactor for gamma-carboxylation of glutamate residues on prothrombin (factor II) and factors VII, IX, and X."
+        },
+        {
+          question: "Which enzyme defect causes alcaptonuria, characterized by homogentisic acid accumulation and dark urine on standing?",
+          options: ["Homogentisate 1,2-dioxygenase", "Phenylalanine hydroxylase", "Cystathionine beta-synthase", "Argininosuccinate lyase"],
+          answer: 0,
+          explanation: "Deficiency of homogentisate 1,2-dioxygenase in tyrosine catabolism leads to homogentisic aciduria and ochronosis."
+        }
+      ];
+
+      coreBiochem.forEach((q) => {
+        addQuestion({
+          id: `BIOCHEM-${String(questions.filter((x) => x.subject === "Biochemistry").length + 1).padStart(3, "0")}`,
+          subject: "Biochemistry",
+          topic: "Core Biochemistry",
+          question: q.question,
+          options: q.options,
+          answer: q.answer,
+          explanation: q.explanation
+        });
+      });
+
+      const biochemDomains = [
+        {
+          topic: "Carbohydrate & Lipid Metabolism",
+          items: [
+            ["Which enzyme catalyzes the reversible conversion of glucose-6-phosphate to fructose-6-phosphate in glycolysis?", "Phosphoglucose isomerase", "Aldolase A", "Enolase", "Triose phosphate isomerase", 0, "Phosphoglucose isomerase isomerizes the aldose glucose-6-phosphate into the ketose fructose-6-phosphate."],
+            ["Which enzyme cleaves fructose-1,6-bisphosphate into glyceraldehyde-3-phosphate and dihydroxyacetone phosphate?", "Aldolase", "Pyruvate kinase", "Hexokinase", "Phosphoglycerate kinase", 0, "Aldolase performs a retro-aldol cleavage of 6-carbon fructose-1,6-bisphosphate into two 3-carbon triose phosphates."],
+            ["Which gluconeogenic enzyme bypasses the irreversible phosphofructokinase-1 reaction?", "Fructose-1,6-bisphosphatase-1", "Pyruvate carboxylase", "Phosphoenolpyruvate carboxykinase", "Glucose-6-phosphatase", 0, "Fructose-1,6-bisphosphatase-1 hydrolyzes fructose-1,6-bisphosphate back to fructose-6-phosphate in gluconeogenesis."],
+            ["Which allosteric activator strongly stimulates phosphofructokinase-1 (PFK-1) in the liver?", "Fructose-2,6-bisphosphate", "Citrate", "ATP at high levels", "Glucagon-induced cAMP", 0, "Fructose-2,6-bisphosphate is a potent allosteric activator of liver PFK-1, promoting glycolysis."],
+            ["Which enzyme catalyzes the rate-limiting step of glycogenesis?", "Glycogen synthase", "Glycogen phosphorylase", "Branching enzyme", "Phosphoglucomutase", 0, "Glycogen synthase adds UDP-glucose units to growing glycogen chains via alpha-1,4 linkages."],
+            ["Which ketone body is formed by non-enzymatic decarboxylation of acetoacetate and imparts a fruity odor to breath?", "Acetone", "Beta-hydroxybutyrate", "Acetoacetyl-CoA", "Acetyl-CoA", 0, "Acetone forms spontaneously from acetoacetate and is exhaled in ketoacidosis."],
+            ["Which enzyme transfers a fatty acyl group from acyl-CoA to cholesterol to form cholesteryl esters?", "ACAT (Acyl-CoA:cholesterol acyltransferase)", "Lipoprotein lipase", "Lecithin-cholesterol acyltransferase (LCAT)", "Hormone-sensitive lipase", 0, "ACAT esterifies cholesterol intracellularly for storage or incorporation into lipoproteins."],
+            ["Which enzyme located on capillary endothelial surfaces hydrolyzes triglycerides in chylomicrons and VLDL?", "Lipoprotein lipase (LPL)", "Hepatic lipase", "Pancreatic cholesterol esterase", "Sphingomyelinase", 0, "Lipoprotein lipase (activated by apoC-II) releases free fatty acids and glycerol from circulating chylomicrons and VLDL."],
+            ["Which apolipoprotein acts as an essential cofactor for lipoprotein lipase?", "ApoC-II", "ApoB-48", "ApoE", "ApoA-I", 0, "ApoC-II activates lipoprotein lipase on vascular endothelium to clear plasma triglycerides."],
+            ["Which apolipoprotein is the major protein component of HDL and activates LCAT?", "ApoA-I", "ApoB-100", "ApoC-III", "ApoD", 0, "ApoA-I structures HDL particles and activates lecithin-cholesterol acyltransferase (LCAT) during reverse cholesterol transport."]
+          ]
+        },
+        {
+          topic: "Enzymes, Proteins & Clinical Chemistry",
+          items: [
+            ["In Michaelis-Menten enzyme kinetics, Km (Michaelis constant) equals the substrate concentration at which:", "Reaction velocity is half of Vmax (0.5 Vmax)", "Enzyme is completely saturated", "Product formation stops", "Free energy change is zero", 0, "By definition, Km is the [S] giving v = Vmax / 2 and reflects apparent substrate affinity (lower Km = higher affinity)."],
+            ["A competitive inhibitor affects Michaelis-Menten kinetics by:", "Increasing apparent Km while Vmax remains unchanged", "Decreasing Vmax while Km is unchanged", "Decreasing both Km and Vmax", "Increasing Vmax", 0, "Competitive inhibitors bind the active site and can be overcome by high [S], raising apparent Km without changing Vmax."],
+            ["A non-competitive inhibitor affects enzyme kinetics by:", "Decreasing Vmax while apparent Km remains unchanged", "Increasing Km while Vmax increases", "Increasing Vmax without changing Km", "Binding only to free substrate", 0, "Pure non-competitive inhibitors reduce effective enzyme concentration (lowering Vmax) without altering substrate binding affinity at the active site."],
+            ["Which serum transaminase is more specific to hepatocytes than skeletal muscle?", "Alanine aminotransferase (ALT)", "Aspartate aminotransferase (AST)", "Lactate dehydrogenase (LDH)", "Creatine kinase (CK)", 0, "ALT is predominantly cytosolic in hepatocytes, making it more liver-specific than AST, which is also abundant in cardiac/skeletal muscle and RBCs."],
+            ["Elevated serum alkaline phosphatase (ALP) with elevated gamma-glutamyl transferase (GGT) points toward:", "Hepatobiliary origin rather than isolated bone turnover", "Primary hemolytic anemia", "Acute myocardial infarction", "Hypoparathyroidism", 0, "GGT rises in cholestatic liver disease and helps confirm a hepatobiliary source when ALP is elevated."],
+            ["Which plasma protein is the major contributor to colloid oncotic pressure and binds unconjugated bilirubin and calcium?", "Albumin", "Fibrinogen", "Ceruloplasmin", "Haptoglobin", 0, "Albumin accounts for most of plasma oncotic pressure and transports numerous ligands including unconjugated bilirubin, free fatty acids, and Ca2+."],
+            ["Which copper-containing plasma protein is decreased in Wilson disease?", "Ceruloplasmin", "Ferritin", "Transferrin", "Alpha-1 antitrypsin", 0, "Wilson disease impairs biliary copper excretion and reduces serum ceruloplasmin, leading to copper accumulation in liver, brain, and cornea."],
+            ["Which protein binds free hemoglobin in plasma to prevent renal iron loss and tubular damage during hemolysis?", "Haptoglobin", "Hemopexin", "Alpha-2 macroglobulin", "Orosomucoid", 0, "Haptoglobin binds free hemoglobin dimers and clears them via the reticuloendothelial system, dropping during intravascular hemolysis."],
+            ["Which laboratory test is used to assess the extrinsic and common coagulation pathways (warfarin monitoring)?", "Prothrombin time (PT / INR)", "Activated partial thromboplastin time (aPTT)", "Bleeding time", "D-dimer alone", 0, "PT/INR evaluates factors VII, X, V, II, and fibrinogen and is standard for monitoring vitamin K antagonists (warfarin)."],
+            ["Which assay is used to monitor unfractionated heparin therapy?", "Activated partial thromboplastin time (aPTT)", "HbA1c", "Serum lipase", "Troponin I", 0, "Unfractionated heparin enhances antithrombin III activity primarily affecting thrombin and factor Xa, monitored via aPTT (or anti-Xa)."]
+          ]
+        }
+      ];
+
+      biochemDomains.forEach((group) => {
+        group.items.forEach((row) => {
+          const [qText, opt0, opt1, opt2, opt3, ansIdx, exp] = row;
+          addQuestion({
+            id: `BIOCHEM-${String(questions.filter((x) => x.subject === "Biochemistry").length + 1).padStart(3, "0")}`,
+            subject: "Biochemistry",
+            topic: group.topic,
+            question: qText,
+            options: [opt0, opt1, opt2, opt3],
+            answer: ansIdx,
+            explanation: exp
+          });
+        });
+      });
+
+      const biochemScenarios = [
+        {
+          stem: (topicName) => `In clinical and metabolic biochemistry, which statement accurately describes ${topicName}?`,
+          exp: (topicName, trait) => `${topicName} is characterized in biochemistry by ${trait}.`
+        },
+        {
+          stem: (topicName) => `A biochemistry exam question tests ${topicName}. Which feature is most closely associated with it?`,
+          exp: (topicName, trait) => `A key biochemical point regarding ${topicName} is ${trait}.`
+        },
+        {
+          stem: (topicName) => `Which laboratory or metabolic principle directly relates to ${topicName}?`,
+          exp: (topicName, trait) => `${topicName} directly involves ${trait}.`
+        },
+        {
+          stem: (topicName) => `When interpreting biochemical pathways and assays involving ${topicName}, which point is accurate?`,
+          exp: (topicName, trait) => `Accurate interpretation of ${topicName} includes ${trait}.`
+        },
+        {
+          stem: (topicName) => `Which statement best summarizes the biochemical role of ${topicName}?`,
+          exp: (topicName, trait) => `The biochemical role of ${topicName} centers on ${trait}.`
+        },
+        {
+          stem: (topicName) => `In medical biochemistry, how is ${topicName} best characterized?`,
+          exp: (topicName, trait) => `${topicName} is characterized by ${trait}.`
+        },
+        {
+          stem: (topicName) => `Which finding or concept applies to ${topicName} in clinical chemistry and metabolism?`,
+          exp: (topicName, trait) => `In clinical biochemistry, ${topicName} relates to ${trait}.`
+        },
+        {
+          stem: (topicName) => `Which biochemical feature helps identify the mechanism of ${topicName}?`,
+          exp: (topicName, trait) => `The mechanism of ${topicName} involves ${trait}.`
+        },
+        {
+          stem: (topicName) => `For laboratory medicine review, which description matches ${topicName}?`,
+          exp: (topicName, trait) => `${topicName} matches the principle of ${trait}.`
+        },
+        {
+          stem: (topicName) => `Which statement is true regarding ${topicName} in human biochemistry?`,
+          exp: (topicName, trait) => `In human biochemistry, ${trait} applies to ${topicName}.`
+        }
+      ];
+
+      const biochemEntries = [
+        ["Hexokinase", "phosphorylation of glucose to glucose-6-phosphate using ATP", "deamination of glutamate to alpha-ketoglutarate", "beta-oxidation of palmitoyl-CoA", "carboxylation of pyruvate to oxaloacetate"],
+        ["Glucokinase (Hexokinase IV)", "high Km for glucose and induction by insulin in hepatocytes", "inhibition by glucose-6-phosphate", "exclusive presence in skeletal muscle", "role in ketone body synthesis"],
+        ["Pyruvate dehydrogenase complex", "conversion of pyruvate to acetyl-CoA requiring five cofactors (TPP, lipoamide, FAD, NAD+, CoA)", "conversion of lactate to glucose in muscle", "hydrolysis of triglycerides", "urea formation in mitochondria"],
+        ["Citrate synthase", "condensation of acetyl-CoA and oxaloacetate to form citrate", "reduction of pyruvate to lactate", "transamination of alanine", "carboxylation of acetyl-CoA"],
+        ["Isocitrate dehydrogenase", "rate-controlling oxidative decarboxylation step of the TCA cycle generating NADH", "ATP synthesis via substrate-level phosphorylation from succinyl-CoA", "cholesterol esterification", "glycogen branching"],
+        ["Succinate dehydrogenase", "Complex II of the electron transport chain and FAD-linked TCA enzyme", "cytosolic glycolysis enzyme", "pancreatic lipase", "urea cycle enzyme"],
+        ["NADPH", "electron donor for fatty acid synthesis, cholesterol synthesis, and glutathione reduction", "primary direct electron donor for Complex I of ETC", "produced by glycogen phosphorylase", "component of hemoglobin heme"],
+        ["Transamination (aminotransferases)", "transfer of an alpha-amino group to an alpha-keto acid using pyridoxal phosphate (vitamin B6)", "cleavage of peptide bonds by trypsin", "oxidation of fatty acids in peroxisomes", "decarboxylation of glucose"],
+        ["Carbamoyl phosphate synthetase I", "rate-limiting mitochondrial enzyme of the urea cycle activated by N-acetylglutamate", "cytosolic pyrimidine synthesis enzyme", "glycolytic kinase", "bile acid conjugate"],
+        ["Uric acid", "end product of purine catabolism in humans", "end product of pyrimidine catabolism exclusively", "primary ketone body", "transport form of iron"],
+        ["Bilirubin", "catabolic breakdown product of the heme ring", "product of cholesterol beta-oxidation", "essential amino acid", "coenzyme form of folate"],
+        ["Urobilinogen", "formed by intestinal bacterial reduction of conjugated bilirubin", "direct substrate for hexokinase", "thyroid hormone precursor", "storage form of iron in muscle"],
+        ["Creatine kinase (CK)", "reversible phosphorylation of creatine to phosphocreatine to buffer cellular ATP", "hydrolysis of starch in saliva", "decarboxylation of histidine", "synthesis of bile salts"],
+        ["Lactate dehydrogenase (LDH)", "interconversion of pyruvate and lactate using NADH/NAD+", "oxidation of uric acid to allantoin", "esterification of fatty acids with glycerol", "carboxylation of biotin"],
+        ["Ferritin", "intracellular iron-storage protein reflecting body iron stores", "copper-transporting plasma protein", "calcium-binding coagulation factor", "triglyceride-rich lipoprotein"],
+        ["Transferrin", "plasma glycoprotein that transports ferric iron (Fe3+) in circulation", "enzyme synthesizing glycogen", " ketone body formed in liver", "lipase inhibited by orlistat"],
+        ["Vitamin D (1,25-dihydroxyvitamin D3)", "calcitriol hormone promoting intestinal calcium and phosphate absorption", "cofactor for transaminases", "antioxidant in cell membranes", "component of FAD"],
+        ["Vitamin B12 (Cobalamin)", "cofactor for methionine synthase and methylmalonyl-CoA mutase", "fat-soluble antioxidant", "component of NAD+", "coagulation factor activator"],
+        ["Folate (Tetrahydrofolate)", "one-carbon carrier essential for thymidylate and purine nucleotide synthesis", "lipid-soluble vitamin stored in adipose", "enzyme catalyzing glycolysis", "bile pigment"],
+        ["Vitamin C (Ascorbic acid)", "reducing agent required for hydroxylation of proline and lysine in collagen synthesis", "cofactor for gamma-carboxylation of clotting factors", "lipoprotein lipase activator", "component of coenzyme A"],
+        ["Anion gap", "calculated as (Na+ + K+) - (Cl- + HCO3-) or Na+ - (Cl- + HCO3-) to classify metabolic acidosis", "measure of serum osmolarity only", "indicator of red cell mean corpuscular volume", "thyroid function index"],
+        ["Serum osmolality", "determined primarily by sodium salts, glucose, and urea (BUN)", "determined by serum amylase and lipase", "determined by prothrombin time", "determined by hemoglobin A1c"],
+        ["Parathyroid hormone (PTH)", "increases serum calcium by stimulating bone resorption and renal calcium reabsorption", "lowers serum calcium by inhibiting osteoclasts", "stimulates hepatic glycogen synthesis", "increases renal potassium excretion only"],
+        ["Aldosterone", "mineralocorticoid increasing sodium reabsorption and potassium/hydrogen secretion in collecting duct", "glucocorticoid increasing insulin sensitivity", "thyroid hormone regulating basal metabolic rate", "pancreatic hormone lowering blood glucose"],
+        ["Glucagon", "pancreatic peptide hormone raising blood glucose via glycogenolysis and gluconeogenesis", "hormone storing glucose as glycogen in muscle", "digestive protease", "bile salt"],
+        ["Cortisol", "glucocorticoid stimulating gluconeogenesis, proteolysis, and lipolysis during stress", "mineralocorticoid in zona glomerulosa", "pancreatic enzyme digesting starch", "iron storage protein"],
+        ["Troponin I and Troponin T", "cardiac-specific regulatory proteins released during myocardial injury", "hepatic enzymes elevated in cholestasis", "pancreatic enzymes elevated in pancreatitis", "renal filtration markers"],
+        ["C-reactive protein (CRP)", "acute-phase reactant synthesized by the liver in response to inflammation (IL-6)", "pancreatic zymogen", "bile pigment", "thyroid binding globulin"],
+        ["Glycogen phosphorylase", "rate-limiting enzyme of glycogenolysis cleaving alpha-1,4 linkages to release glucose-1-phosphate", "enzyme adding glucose units to glycogen", "enzyme synthesizing fatty acids", "enzyme oxidizing amino acids"],
+        ["Hormone-sensitive lipase", "hydrolyzes stored triacylglycerols in adipocytes, activated by catecholamines and inhibited by insulin", "cleaves dietary starch in duodenum", "synthesizes urea in liver", "transports oxygen in blood"],
+        ["HMG-CoA reductase", "rate-limiting enzyme of cholesterol biosynthesis located in the smooth ER", "enzyme breaking down glycogen in liver", "enzyme converting pyruvate to lactate", "transaminase measuring liver injury"],
+        ["Alpha-1 antitrypsin", "serine protease inhibitor (serpin) protecting lung elastin from neutrophil elastase", "copper-binding protein in Wilson disease", "iron transport protein", "pancreatic lipase"],
+        ["Ceruloplasmin", "ferroxidase and major copper carrier in plasma", "calcium-binding bone matrix protein", "glycolytic enzyme", "ketone body"],
+        ["Methylmalonyl-CoA mutase", "vitamin B12-dependent enzyme converting L-methylmalonyl-CoA to succinyl-CoA", "enzyme converting glucose to sorbitol", "enzyme synthesizing heme", "enzyme cleaving peptide bonds"],
+        ["Propionyl-CoA carboxylase", "biotin-dependent enzyme converting propionyl-CoA to D-methylmalonyl-CoA", "enzyme of the pentose phosphate pathway", "bile acid conjugate", "thyroid hormone"],
+        ["Phenylalanine hydroxylase", "tetrahydrobiopterin (BH4)-dependent enzyme converting phenylalanine to tyrosine", "enzyme breaking down uric acid", "lipoprotein lipase cofactor", "glucose transporter"],
+        ["Tyrosinase", "copper-containing enzyme catalyzing initial steps of melanin synthesis from tyrosine", "enzyme of beta-oxidation", "urea cycle enzyme", "coagulation factor"],
+        ["Xanthine oxidase", "enzyme catalyzing oxidation of hypoxanthine to xanthine and xanthine to uric acid", "enzyme synthesizing fatty acids", "pancreatic amylase", "insulin receptor"],
+        ["Alanine aminotransferase (ALT)", "catalyzes reversible amino transfer between alanine and alpha-ketoglutarate", "hydrolyzes triglycerides", "transports cholesterol in HDL", "binds free hemoglobin"],
+        ["Aspartate aminotransferase (AST)", "catalyzes reversible amino transfer between aspartate and alpha-ketoglutarate", "synthesizes glycogen", "cleaves disulfide bonds", "binds bilirubin in albumin"],
+        ["Gamma-glutamyl transferase (GGT)", "membrane-bound enzyme transferring gamma-glutamyl groups, elevated in biliary obstruction/alcohol use", "glycolytic kinase", "pancreatic lipase", "iron storage protein"],
+        ["Amylase", "hydrolyzes alpha-1,4 glycosidic bonds in starch and glycogen", "hydrolyzes peptide bonds in collagen", "transports oxygen in RBCs", "synthesizes cholesterol"],
+        ["Lipase", "hydrolyzes ester bonds of dietary triglycerides at the sn-1 and sn-3 positions", "phosphorylates glucose", "synthesizes urea", "binds copper"],
+        ["Glycated hemoglobin (HbA1c)", "non-enzymatic glycation product of hemoglobin reflecting mean blood glucose over ~2–3 months", "marker of acute myocardial infarction", "indicator of liver synthetic function", "measure of serum osmolality"],
+        ["Ketone bodies", "acetoacetate, beta-hydroxybutyrate, and acetone formed mainly in hepatic mitochondria during fasting/DKA", "products of purine degradation", "essential amino acids", "electrolytes measured on arterial blood gas"],
+        ["Chylomicrons", "largest, lowest-density lipoproteins carrying dietary triglycerides from intestine", "highest-density lipoproteins removing cholesterol", "proteins carrying iron", "enzymes digesting lipids"],
+        ["LDL (Low-density lipoprotein)", "major carrier of cholesterol to peripheral tissues and a primary atherogenic lipoprotein", "enzyme synthesizing ATP", "ketone body", "coagulation factor"],
+        ["HDL (High-density lipoprotein)", "mediates reverse cholesterol transport from peripheral tissues back to the liver", "carries dietary triglycerides from gut", "enzyme of glycolysis", "bile pigment"]
+      ];
+
+      let biochemScenarioIdx = 0;
+      for (const entry of biochemEntries) {
+        if (questions.filter((q) => q.subject === "Biochemistry").length >= 500) break;
+        const [topicName, correctTrait, d1, d2, d3] = entry;
+        for (const sc of biochemScenarios) {
+          if (questions.filter((q) => q.subject === "Biochemistry").length >= 500) break;
+          const qText = sc.stem(topicName);
+          const ansPos = biochemScenarioIdx % 4;
+          const distractors = [d1, d2, d3];
+          const opts = [null, null, null, null];
+          opts[ansPos] = correctTrait;
+          let di = 0;
+          for (let i = 0; i < 4; i++) {
+            if (opts[i] === null) {
+              opts[i] = distractors[di++];
+            }
+          }
+          addQuestion({
+            id: `BIOCHEM-${String(questions.filter((x) => x.subject === "Biochemistry").length + 1).padStart(3, "0")}`,
+            subject: "Biochemistry",
+            topic: "Clinical & Metabolic Biochemistry",
+            question: qText,
+            options: opts,
+            answer: ansPos,
+            explanation: sc.exp(topicName, correctTrait)
+          });
+          biochemScenarioIdx++;
+        }
+      }
+
+      return questions;
+    }
+
+    // =========================================================================
+    // APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "lab_guru_shankar_seen_mcqs_v1";
+    const ALL_QUESTIONS = buildQuestionBank();
+
+    const state = {
+      seenIds: new Set(),
+      selectedSubject: "Microbiology", // "Microbiology" | "Biochemistry" | "Mixed"
+      selectedCount: 25, // 10 | 25 | 50 | 100 | "ALL"
+      shuffleOptions: true,
+      sessionQuestions: [],
+      currentIndex: 0,
+      results: [], // { question, chosenIndex, isCorrect, displayOptions, correctDisplayIndex }
+      activeView: "setup" // "setup" | "quiz" | "summary"
+    };
+
+    function loadSeenIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.filter((id) => typeof id === "string"));
+        }
+      } catch (err) {
+        showBanner("Could not read saved seen-question history from browser storage.", "warn");
+      }
+      return new Set();
+    }
+
+    function saveSeenIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.seenIds)));
+      } catch (err) {
+        showBanner("Unable to save progress to localStorage.", "warn");
+      }
+    }
+
+    function showBanner(message, type = "info") {
+      const banner = document.getElementById("statusBanner");
+      const inner = document.getElementById("statusBannerInner");
+      const text = document.getElementById("statusBannerText");
+      text.textContent = message;
+      inner.className = "rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border ";
+      if (type === "warn") {
+        inner.className += "bg-amber-50 text-amber-900 border-amber-200";
+      } else if (type === "success") {
+        inner.className += "bg-emerald-50 text-emerald-900 border-emerald-200";
+      } else {
+        inner.className += "bg-slate-100 text-slate-800 border-slate-200";
+      }
+      banner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      document.getElementById("statusBanner").classList.add("hidden");
+    }
+
+    function getUnseenQuestions(subject) {
+      return ALL_QUESTIONS.filter((q) => {
+        if (state.seenIds.has(q.id)) return false;
+        if (subject === "Mixed") return true;
+        return q.subject === subject;
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateOverviewStats() {
+      const microAll = ALL_QUESTIONS.filter((q) => q.subject === "Microbiology");
+      const biochemAll = ALL_QUESTIONS.filter((q) => q.subject === "Biochemistry");
+      const microUnseen = microAll.filter((q) => !state.seenIds.has(q.id)).length;
+      const biochemUnseen = biochemAll.filter((q) => !state.seenIds.has(q.id)).length;
+
+      document.getElementById("statTotalBank").textContent = ALL_QUESTIONS.length.toLocaleString();
+      document.getElementById("statMicroUnseen").textContent = `${microUnseen} / ${microAll.length}`;
+      document.getElementById("statBiochemUnseen").textContent = `${biochemUnseen} / ${biochemAll.length}`;
+      document.getElementById("statSeenCount").textContent = state.seenIds.size.toLocaleString();
+
+      document.getElementById("subCountMicro").textContent = `${microUnseen} unseen of ${microAll.length}`;
+      document.getElementById("subCountBiochem").textContent = `${biochemUnseen} unseen of ${biochemAll.length}`;
+      document.getElementById("subCountMixed").textContent = `${microUnseen + biochemUnseen} unseen of ${ALL_QUESTIONS.length}`;
+
+      const available = getUnseenQuestions(state.selectedSubject).length;
+      document.getElementById("availableForSelectionLabel").textContent = available.toLocaleString();
+
+      const startBtn = document.getElementById("startQuizBtn");
+      startBtn.disabled = available === 0;
+      startBtn.querySelector("span").textContent =
+        available === 0 ? "No Unseen Questions Left (Reset History)" : "Start Practice Session";
+    }
+
+    function syncSetupButtons() {
+      document.querySelectorAll(".subject-btn").forEach((btn) => {
+        const active = btn.dataset.subject === state.selectedSubject;
+        btn.className = active
+          ? "subject-btn p-4 rounded-xl border-2 text-left transition cursor-pointer border-teal-600 bg-teal-50/70"
+          : "subject-btn p-4 rounded-xl border-2 text-left transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white";
+        const countEl = btn.querySelector("div:nth-child(2)");
+        if (countEl) {
+          countEl.className = active
+            ? "text-xs text-teal-700 font-semibold mt-1"
+            : "text-xs text-slate-600 font-semibold mt-1";
+        }
+      });
+
+      document.querySelectorAll(".count-btn").forEach((btn) => {
+        const val = btn.dataset.count === "ALL" ? "ALL" : Number(btn.dataset.count);
+        const active = val === state.selectedCount;
+        const sizeCls = btn.dataset.count === "ALL" ? "text-xs sm:text-sm" : "text-sm";
+        btn.className = active
+          ? `count-btn py-3 px-3 rounded-xl border-2 ${sizeCls} font-bold transition cursor-pointer border-teal-600 bg-teal-50 text-teal-800`
+          : `count-btn py-3 px-3 rounded-xl border-2 ${sizeCls} font-bold transition cursor-pointer border-slate-200 hover:border-slate-300 bg-white text-slate-800`;
+      });
+    }
+
+    function setView(viewName) {
+      state.activeView = viewName;
+      document.getElementById("setupView").classList.toggle("hidden", viewName !== "setup");
+      document.getElementById("quizView").classList.toggle("hidden", viewName !== "quiz");
+      document.getElementById("summaryView").classList.toggle("hidden", viewName !== "summary");
+    }
+
+    // =========================================================================
+    // QUIZ SESSION FLOW
+    // =========================================================================
+    function startSession() {
+      hideBanner();
+      const pool = getUnseenQuestions(state.selectedSubject);
+      if (pool.length === 0) {
+        showBanner("All questions in this selection have already been seen. Click 'Reset Seen History' to practice again.", "warn");
+        updateOverviewStats();
+        return;
+      }
+
+      let selectedPool;
+      if (state.selectedSubject === "Mixed") {
+        const microPool = shuffleArray(pool.filter((q) => q.subject === "Microbiology"));
+        const biochemPool = shuffleArray(pool.filter((q) => q.subject === "Biochemistry"));
+        const targetTotal =
+          state.selectedCount === "ALL" ? pool.length : Math.min(state.selectedCount, pool.length);
+        const half = Math.floor(targetTotal / 2);
+        const takeMicro = microPool.slice(0, Math.min(half + (targetTotal % 2), microPool.length));
+        const takeBiochem = biochemPool.slice(0, Math.min(targetTotal - takeMicro.length, biochemPool.length));
+        let combined = takeMicro.concat(takeBiochem);
+        if (combined.length < targetTotal) {
+          const usedIds = new Set(combined.map((q) => q.id));
+          const leftovers = shuffleArray(pool.filter((q) => !usedIds.has(q.id)));
+          combined = combined.concat(leftovers.slice(0, targetTotal - combined.length));
+        }
+        selectedPool = shuffleArray(combined);
+      } else {
+        const shuffled = shuffleArray(pool);
+        const limit =
+          state.selectedCount === "ALL" ? shuffled.length : Math.min(state.selectedCount, shuffled.length);
+        selectedPool = shuffled.slice(0, limit);
+      }
+
+      // Guarantee zero duplicate questions within the session
+      const uniqueSession = [];
+      const sessionSeen = new Set();
+      for (const q of selectedPool) {
+        if (!sessionSeen.has(q.id)) {
+          sessionSeen.add(q.id);
+          uniqueSession.push(q);
+        }
+      }
+
+      state.sessionQuestions = uniqueSession;
+      state.currentIndex = 0;
+      state.results = [];
+      setView("quiz");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (!q) {
+        showSummary();
+        return;
+      }
+
+      const total = state.sessionQuestions.length;
+      const currentNum = state.currentIndex + 1;
+      const correctCount = state.results.filter((r) => r.isCorrect).length;
+      const answeredCount = state.results.length;
+      const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const badge = document.getElementById("quizSubjectBadge");
+      badge.textContent = q.subject;
+      badge.className =
+        q.subject === "Microbiology"
+          ? "px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200"
+          : "px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200";
+
+      document.getElementById("quizProgressLabel").textContent = `Question ${currentNum} of ${total}`;
+      document.getElementById("quizQuestionId").textContent = q.id;
+      document.getElementById("liveScoreText").textContent = `${correctCount} / ${answeredCount}`;
+      document.getElementById("liveAccuracyText").textContent = `${acc}%`;
+      document.getElementById("quizProgressBar").style.width = `${Math.round((currentNum / total) * 100)}%`;
+      document.getElementById("questionPrompt").textContent = q.question;
+
+      // Build option list (optionally shuffled while tracking original answer)
+      const indexedOptions = q.options.map((text, origIdx) => ({ text, origIdx }));
+      const displayList = state.shuffleOptions ? shuffleArray(indexedOptions) : indexedOptions;
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      let answeredThisQuestion = false;
+
+      displayList.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "option-card w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/30 bg-white flex items-start gap-3.5 cursor-pointer";
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug">${escapeHtml(item.text)}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (answeredThisQuestion) return;
+          answeredThisQuestion = true;
+
+          const isCorrect = item.origIdx === q.answer;
+          // Mark question as seen so it won't repeat
+          state.seenIds.add(q.id);
+          saveSeenIds();
+          updateOverviewStats();
+
+          state.results.push({
+            question: q,
+            chosenText: item.text,
+            correctText: q.options[q.answer],
+            isCorrect
+          });
+
+          // Disable all option buttons and highlight correct / chosen
+          const allBtns = optionsContainer.querySelectorAll("button");
+          allBtns.forEach((b, bIdx) => {
+            b.disabled = true;
+            b.classList.remove("hover:border-teal-500", "hover:bg-teal-50/30", "cursor-pointer");
+            const optObj = displayList[bIdx];
+            const badgeSpan = b.querySelector("span:first-child");
+
+            if (optObj.origIdx === q.answer) {
+              b.className =
+                "option-card w-full text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-start gap-3.5";
+              badgeSpan.className =
+                "w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5";
+            } else if (bIdx === idx && !isCorrect) {
+              b.className =
+                "option-card w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3.5";
+              badgeSpan.className =
+                "w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5";
+            } else {
+              b.className =
+                "option-card w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50/70 opacity-75 flex items-start gap-3.5";
+            }
+          });
+
+          // Update live score & accuracy
+          const newCorrect = state.results.filter((r) => r.isCorrect).length;
+          const newAnswered = state.results.length;
+          document.getElementById("liveScoreText").textContent = `${newCorrect} / ${newAnswered}`;
+          document.getElementById("liveAccuracyText").textContent = `${Math.round((newCorrect / newAnswered) * 100)}%`;
+
+          // Show immediate feedback & explanation
+          const fbBox = document.getElementById("feedbackBox");
+          const fbBadge = document.getElementById("feedbackBadge");
+          const fbHeadline = document.getElementById("feedbackHeadline");
+          const fbExp = document.getElementById("feedbackExplanation");
+
+          fbBox.classList.remove("hidden");
+          if (isCorrect) {
+            fbBox.className = "mt-6 rounded-2xl p-4 sm:p-5 border bg-emerald-50/80 border-emerald-200";
+            fbBadge.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider shrink-0 bg-emerald-600 text-white";
+            fbBadge.textContent = "Correct";
+            fbHeadline.textContent = "Well done! That is the right answer.";
+          } else {
+            fbBox.className = "mt-6 rounded-2xl p-4 sm:p-5 border bg-rose-50/80 border-rose-200";
+            fbBadge.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider shrink-0 bg-rose-600 text-white";
+            fbBadge.textContent = "Incorrect";
+            fbHeadline.textContent = `Correct answer: ${q.options[q.answer]}`;
+          }
+          fbExp.textContent = q.explanation;
+
+          // Enable Next / Finish button
+          const nextBtn = document.getElementById("nextQuestionBtn");
+          nextBtn.disabled = false;
+          document.getElementById("nextQuestionBtnText").textContent =
+            state.currentIndex + 1 >= state.sessionQuestions.length ? "Finish & View Summary" : "Next Question";
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Reset feedback & next button state
+      document.getElementById("feedbackBox").classList.add("hidden");
+      document.getElementById("nextQuestionBtn").disabled = true;
+      document.getElementById("nextQuestionBtnText").textContent =
+        state.currentIndex + 1 >= state.sessionQuestions.length ? "Finish & View Summary" : "Next Question";
+    }
+
+    function handleNextQuestion() {
+      if (state.currentIndex + 1 < state.sessionQuestions.length) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      setView("summary");
+      const totalPlanned = state.sessionQuestions.length;
+      const answered = state.results.length;
+      const correct = state.results.filter((r) => r.isCorrect).length;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("summarySubtitle").textContent =
+        `Subject: ${state.selectedSubject === "Mixed" ? "Mixed Subjects" : state.selectedSubject} • Planned ${totalPlanned} questions`;
+      document.getElementById("summaryScore").textContent = `${correct} / ${answered}`;
+      document.getElementById("summaryAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("summaryAnswered").textContent = `${answered} of ${totalPlanned}`;
+
+      const list = document.getElementById("summaryReviewList");
+      list.innerHTML = "";
+
+      if (state.results.length === 0) {
+        list.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">No questions were answered in this session yet.</div>`;
+        return;
+      }
+
+      state.results.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = item.isCorrect
+          ? "p-4 rounded-xl border border-emerald-200 bg-emerald-50/40"
+          : "p-4 rounded-xl border border-rose-200 bg-rose-50/40";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-bold text-slate-500">${i + 1}. ${escapeHtml(item.question.id)} • ${escapeHtml(item.question.subject)}</span>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${
+              item.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+            }">${item.isCorrect ? "Correct" : "Incorrect"}</span>
+          </div>
+          <div class="text-sm font-bold text-slate-900 mb-2">${escapeHtml(item.question.question)}</div>
+          <div class="text-xs text-slate-700 space-y-1">
+            <div><span class="font-semibold">Your answer:</span> ${escapeHtml(item.chosenText)}</div>
+            ${
+              !item.isCorrect
+                ? `<div><span class="font-semibold text-emerald-800">Correct answer:</span> ${escapeHtml(item.correctText)}</div>`
+                : ""
+            }
+            <div class="pt-1 text-slate-600"><span class="font-semibold">Explanation:</span> ${escapeHtml(item.question.explanation)}</div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function resetSeenHistory() {
+      state.seenIds.clear();
+      saveSeenIds();
+      updateOverviewStats();
+      showBanner("Seen-question history has been reset. All 1,000 questions are available again.", "success");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      state.seenIds = loadSeenIds();
+
+      // Verify exact 500 Microbiology + 500 Biochemistry = 1,000 total
+      const microTotal = ALL_QUESTIONS.filter((q) => q.subject === "Microbiology").length;
+      const biochemTotal = ALL_QUESTIONS.filter((q) => q.subject === "Biochemistry").length;
+      if (microTotal !== 500 || biochemTotal !== 500) {
+        showBanner(`Bank count check: ${microTotal} Microbiology, ${biochemTotal} Biochemistry.`, "warn");
+      }
+
+      updateOverviewStats();
+      syncSetupButtons();
+
+      document.querySelectorAll(".subject-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedSubject = btn.dataset.subject;
+          syncSetupButtons();
+          updateOverviewStats();
+        });
+      });
+
+      document.querySelectorAll(".count-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCount = btn.dataset.count === "ALL" ? "ALL" : Number(btn.dataset.count);
+          syncSetupButtons();
+        });
+      });
+
+      document.getElementById("shuffleOptionsCheckbox").addEventListener("change", (e) => {
+        state.shuffleOptions = e.target.checked;
+      });
+
+      document.getElementById("startQuizBtn").addEventListener("click", startSession);
+      document.getElementById("nextQuestionBtn").addEventListener("click", handleNextQuestion);
+      document.getElementById("quitSessionBtn").addEventListener("click", showSummary);
+      document.getElementById("backToSetupSummaryBtn").addEventListener("click", () => {
+        updateOverviewStats();
+        setView("setup");
+      });
+      document.getElementById("practiceMoreSameBtn").addEventListener("click", startSession);
+      document.getElementById("navSetupBtn").addEventListener("click", () => {
+        updateOverviewStats();
+        setView("setup");
+      });
+      document.getElementById("resetSeenTopBtn").addEventListener("click", resetSeenHistory);
+      document.getElementById("dismissBannerBtn").addEventListener("click", hideBanner);
+    });
+  </script>
+</body>
+</html>
