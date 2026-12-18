@@ -1,10 +1,34 @@
-<!-- Replace the existing <section id="qms">...</section> with this section.
-     Keep the existing separate <section id="lis">...</section> and all other website sections. -->
-<section id="qms" class="software-hub software-products-section">
+<!-- Replace the existing <section id="qms">...</section> in index.html with this section. -->
+<section id="qms" class="software-products-section">
+  <style>
+    .software-products-section{scroll-margin-top:90px;padding:38px 5%;background:#f6faff}
+    .software-products-section>small{display:block;text-align:center;color:#1676c5;font-weight:900;letter-spacing:1.5px}
+    .software-products-section>h2{text-align:center;color:#123653;margin:8px 0;font-size:clamp(25px,3vw,34px)}
+    .software-products-section>.section-intro{max-width:850px;margin:0 auto 22px;text-align:center;color:#60778a;line-height:1.6}
+    .software-product-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:1160px;margin:0 auto}
+    .software-product{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.72fr);gap:22px;align-items:center;padding:22px;border-radius:18px;border:1px solid #dce7ef;box-shadow:0 10px 28px rgba(17,48,78,.09);background:linear-gradient(120deg,#edf6ff,#fff)}
+    .software-product.inventory-product{border-left:6px solid #16866b;background:linear-gradient(120deg,#eaf8f2,#fff)}
+    .software-product.quality-product{border-left:6px solid #1676c5}
+    .software-product-copy{min-width:0}.software-product-tag{display:inline-block;padding:7px 11px;border-radius:999px;background:#e6f2ff;color:#176eb2;font-size:10px;letter-spacing:.8px;font-weight:900}
+    .inventory-product .software-product-tag{background:#e2f5ed;color:#16866b}
+    .software-product h3{font-size:clamp(20px,2.2vw,25px);line-height:1.25;color:#17324b;margin:13px 0 7px}
+    .software-product-copy>p{font-size:14px;line-height:1.6;color:#536779;margin:0 0 12px}
+    .software-product h4{font-size:15px;margin:8px 0;color:#203e58}
+    .software-feature-list{list-style:none;padding:0;margin:0 0 17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+    .software-feature-list li{position:relative;padding-left:19px;font-size:13px;line-height:1.45;color:#304b60}
+    .software-feature-list li:before{content:'✓';position:absolute;left:0;top:0;color:#1676c5;font-weight:900}
+    .inventory-product .software-feature-list li:before{color:#16866b}
+    .software-download-btn{display:inline-block;background:#1676c5;color:#fff!important;text-decoration:none;padding:11px 18px;border-radius:9px;font-size:13px;font-weight:800;box-shadow:0 4px 12px #1676c533}
+    .inventory-product .software-download-btn{background:#16866b}
+    .software-download-btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+    .software-product-poster{display:block;width:100%;max-width:340px;height:auto;justify-self:center;border-radius:7px;box-shadow:0 9px 22px #102d4930}
+    .software-update-note{max-width:1160px;margin:16px auto 0;font-size:12px;color:#65788a;background:#edf3f8;border-left:3px solid #8aa6bc;padding:10px 13px;border-radius:7px}
+    @media(max-width:760px){.software-product{grid-template-columns:1fr;gap:16px;padding:17px}.software-product-poster{max-width:270px;grid-row:1}.software-product h3{font-size:21px}}
+    @media(max-width:430px){.software-feature-list{grid-template-columns:1fr}}
+  </style>
   <small>LABORATORY SOFTWARE</small>
   <h2>Shankar Laboratory Software</h2>
-  <p class="section-intro">Practical Windows desktop solutions for laboratory quality management and inventory control.</p>
-
+  <p class="section-intro">Separate, practical desktop solutions for laboratory quality management and inventory control.</p>
   <div class="software-product-grid">
     <article class="software-product quality-product">
       <div class="software-product-copy">
@@ -13,23 +37,16 @@
         <p>Organize laboratory quality activities, monitor analytical performance and maintain quality records in one system.</p>
         <h4>Key Features</h4>
         <ul class="software-feature-list">
-          <li>Internal Quality Control (IQC)</li>
-          <li>Levey-Jennings charts and Westgard rules</li>
-          <li>Test Master and Control Master</li>
-          <li>Lot-to-Lot verification</li>
-          <li>Inter-Laboratory Comparison (ILC)</li>
-          <li>EQA records and performance review</li>
-          <li>Equipment and maintenance records</li>
-          <li>SOP, document control and CAPA support</li>
+          <li>Internal Quality Control (IQC)</li><li>Levey-Jennings charts and Westgard rules</li>
+          <li>Test Master and Control Master</li><li>Lot-to-Lot verification</li>
+          <li>Inter-Laboratory Comparison (ILC)</li><li>EQA records and performance review</li>
+          <li>Equipment and maintenance records</li><li>SOP, document control and CAPA support</li>
           <li>QC summaries, reports and PDF outputs</li>
         </ul>
-        <a class="software-download-btn" href="https://drive.google.com/uc?export=download&id=1elkpvD_stcdS4Q5pk0lYgjmBsaJqOfef" target="_blank" rel="noopener">Download QMS ↗</a>
+        <a class="software-download-btn" href="https://drive.google.com/uc?export=download&amp;id=1elkpvD_stcdS4Q5pk0lYgjmBsaJqOfef" target="_blank" rel="noopener">Download QMS ↗</a>
       </div>
-      <div class="software-product-visual">
-        <img src="assets/qms-card-photo.webp" alt="Shankar Quality Management System poster">
-      </div>
+      <img class="software-product-poster" src="assets/qms-card.webp" alt="Shankar's Quality Management System poster">
     </article>
-
     <article class="software-product inventory-product">
       <div class="software-product-copy">
         <span class="software-product-tag">INVENTORY MANAGEMENT</span>
@@ -37,21 +54,15 @@
         <p>Manage laboratory reagents and consumables with clear records of receipt, consumption, balance and stock adjustment.</p>
         <h4>Key Features</h4>
         <ul class="software-feature-list">
-          <li>Reagent and consumable master</li>
-          <li>Stock receiving and issue records</li>
-          <li>Consumption and balance tracking</li>
-          <li>Physical stock count and adjustment</li>
-          <li>Expiry and discard records</li>
-          <li>Department/section-wise inventory</li>
-          <li>Demand forms and stock reports</li>
-          <li>Printable inventory statements</li>
+          <li>Reagent and consumable master</li><li>Stock receiving and issue records</li>
+          <li>Consumption and balance tracking</li><li>Physical stock count and adjustment</li>
+          <li>Expiry and discard records</li><li>Department/section-wise inventory</li>
+          <li>Demand forms and stock reports</li><li>Printable inventory statements</li>
         </ul>
-        <a class="software-download-btn" href="https://drive.google.com/uc?export=download&id=1LK39TwpnAin-c_vJver67YmXsGgdlGLh" target="_blank" rel="noopener">Download Inventory ↗</a>
+        <a class="software-download-btn" href="https://drive.google.com/uc?export=download&amp;id=1LK39TwpnAin-c_vJver67YmXsGgdlGLh" target="_blank" rel="noopener">Download Inventory ↗</a>
       </div>
-      <div class="software-product-visual">
-        <img src="assets/inventory-card-photo.webp" alt="Shankar Inventory Management System poster">
-      </div>
+      <img class="software-product-poster" src="assets/inventory-card.webp" alt="Shankar's Inventory Management System poster">
     </article>
   </div>
-  <p class="software-update-note">To publish a new release without editing this page, replace the existing Google Drive file while keeping its file ID unchanged.</p>
+  <p class="software-update-note">For a future release, replace the corresponding Google Drive file while retaining its file ID; the website download link can remain unchanged.</p>
 </section>
