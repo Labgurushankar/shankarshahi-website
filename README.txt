@@ -1,4 +1,4 @@
-SHANKAR SHAHI WEBSITE - UPDATE (v4)
+SHANKAR SHAHI WEBSITE - UPDATE (v5)
 ===================================
 
 GITHUB MA UPDATE GARNE TARIKA
@@ -33,3 +33,12 @@ YOUTUBE VIDEOS
 home.js ko mathi "VIDEOS" list ma video haru chhan. Naya video thapna:
   { id: 'VIDEO_ID', title: 'Video ko naam' },
 YouTube link  https://youtu.be/XXXXXXXXXXX  ma XXXXXXXXXXX nai VIDEO_ID ho.
+
+NAYA BANNER (v5)
+----------------
+- Banner ko photo ra design home.css bhitrai chha, assets/ ma upload garnu pardaina.
+- "Learn More About Me" button abhilai  #contact  (tala ko Contact section) ma jaanchha.
+  Alag About page bhae index.html ma  class="hb-b1"  ko href badalnus.
+- Banner ko tala ko strip ka link: Free Calculators, Software, Lab MCQ Practice, TB LQAS,
+  Presentation Slides, SOP Format. "SOP Format" le  downloads/sample-sop-glucose-god-pod.pdf  kholchha.
+  (Yo PDF GitHub ko downloads/ folder ma hunu parchha: purano site ma pahilai chha.)
