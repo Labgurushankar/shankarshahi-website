@@ -4,8 +4,10 @@
   var folder = root.getAttribute('data-folder');
   var total = parseInt(root.getAttribute('data-count'), 10);
   var cur = 1;
+  var DATA = window.PRES_DATA || null;
+  if (DATA) total = DATA.length;
 
-  function src(i) { return 'presentations/' + folder + '/slide-' + ('00' + i).slice(-3) + '.jpg'; }
+  function src(i) { if (DATA) return DATA[i - 1]; return 'presentations/' + folder + '/slide-' + ('00' + i).slice(-3) + '.jpg'; }
 
   root.innerHTML =
     '<div class="pv-bar"><i id="pvBar"></i></div>' +
@@ -42,7 +44,7 @@
   }
 
   img.onerror = function () {
-    err.textContent = 'Slide ' + cur + ' could not be loaded (' + src(cur) + '). Please check your internet connection and try again.';
+    err.textContent = 'Slide ' + cur + ' could not be loaded. Please check your internet connection and refresh the page.';
     stage.classList.add('bad');
   };
   img.onload = function () { stage.classList.remove('bad'); };
