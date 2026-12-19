@@ -29,10 +29,10 @@ nav a.hot{background:linear-gradient(90deg,var(--orange),var(--rose));color:#fff
   radial-gradient(circle at 85% 20%,rgba(236,72,153,.45),transparent 40%),
   radial-gradient(circle at 10% 90%,rgba(14,165,164,.5),transparent 42%),
   linear-gradient(135deg,#0b1437,#27409e 60%,#4338ca);
-  color:#fff;padding:34px 0 28px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+  color:#fff;padding:0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
 .pill{display:inline-block;padding:4px 13px;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);margin-bottom:10px}
-.hero h1{font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.15;font-weight:800;margin-bottom:10px}
+.hero h1{font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.15;font-weight:800;margin-bottom:8px}
 .hero h1 span{background:linear-gradient(90deg,#fde047,#fb923c,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:#dbe3ff;max-width:560px;margin-bottom:16px}
 .btns{display:flex;flex-wrap:wrap;gap:9px}
@@ -42,8 +42,8 @@ nav a.hot{background:linear-gradient(90deg,var(--orange),var(--rose));color:#fff
 .btn.w{background:#fff;color:var(--indigo)}
 .btn.o{border-color:rgba(255,255,255,.55);color:#fff}
 .btn.g{background:#25d366;color:#fff}
-.heroimg{position:relative;border-radius:26px;overflow:hidden;min-height:240px;background:linear-gradient(135deg,#ffffff22,#ffffff08);border:1px solid rgba(255,255,255,.25)}
-.heroimg img{width:100%;height:100%;object-fit:cover;max-height:340px}
+.heroimg{position:relative;border-radius:22px;overflow:hidden;height:240px;margin:10px 0;background:linear-gradient(135deg,#ffffff22,#ffffff08);border:1px solid rgba(255,255,255,.25)}
+.heroimg img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
 .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 12px;text-align:center}
 .stat b{display:block;font-size:1.5rem;line-height:1.1}
@@ -52,7 +52,7 @@ nav a.hot{background:linear-gradient(90deg,var(--orange),var(--rose));color:#fff
 /* ---------- Quick strip ---------- */
 .quick{padding-top:18px;padding-bottom:6px}
 .quick .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.q{border-radius:var(--r);padding:16px 18px;color:#fff;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);transition:.2s}
+.q{border-radius:var(--r);padding:12px 16px;color:#fff;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);transition:.2s}
 .q:hover{transform:translateY(-3px)}
 .q i{font-style:normal;font-size:1.9rem}
 .q b{display:block;font-size:1.02rem;line-height:1.25}
@@ -179,3 +179,27 @@ footer{background:#070d26;color:#9aa6d8;text-align:center;font-size:.8rem;paddin
   .buy ol{text-align:left}
   .sw{padding:18px}
 }
+
+/* ---------- v2 additions ---------- */
+.htext{padding:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:600}
+.sw.port{grid-template-columns:1fr 300px}
+.sw.port.rev{grid-template-columns:300px 1fr}
+.shot.cover{padding:0;max-width:300px;margin:0 auto;background:#fff}
+.shot.cover img{width:100%;height:auto;display:block}
+@media(max-width:900px){
+  .sw.port,.sw.port.rev{grid-template-columns:1fr}
+  .hero .wrap{grid-template-columns:1fr;gap:10px}
+  .heroimg{height:170px;margin:0 0 12px}
+  .htext{padding-bottom:0}
+}
+
+/* ---------- YouTube cards ---------- */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.vid{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(20,30,90,.1);transition:.2s;display:flex;flex-direction:column}
+.vid:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(20,30,90,.18)}
+.vid .th{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#dc2626,#f97316)}
+.vid .th img{width:100%;height:100%;object-fit:cover}
+.vid .th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:32px;border-radius:10px;background:#ff0000;color:#fff;font-style:normal;font-size:.9rem;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.vid b{padding:9px 12px 11px;font-size:.82rem;line-height:1.35}

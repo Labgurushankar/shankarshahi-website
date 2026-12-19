@@ -16,20 +16,33 @@ GITHUB MA UPDATE GARNE TARIKA
    (Add file -> Upload files -> Commit changes).
 3. 1-2 minute ma https://shankarshahi.com.np/ live hunchha. Ctrl+F5 garera herdus.
 
-DOWNLOAD LINK (GOOGLE DRIVE) CHANGE GARNE
------------------------------------------
-index.html kholera "PASTE" bhanera lekhieko comment khojnus:
-  - Inventory Software: tala ko  <a class="btn w" href="...">  ma naya Drive link halnus
-  - Quality Management Software: tyastai
-  - Clinical Laboratory Software: pahilai ko LIS link halieko chha
-Abhilai Inventory ra QMS duitai ma purano combined suite ko link rakheko chha,
-tesaile download kaam garchha. Alag link bhayepachi replace garnus.
-(Drive link "Anyone with the link" share garnu parchha.)
+DOWNLOAD LINK (GOOGLE DRIVE)
+----------------------------
+Teen ota software ko Drive link index.html ma halisakieko chha
+(Inventory, Quality Management, Clinical Laboratory - alag alag).
+Pachi link badalnu bhayo bhane index.html ma "drive.google.com" khojera replace garnus.
+(Drive link "Anyone with the link" share gareko hunu parchha.)
 
-SOFTWARE KO PHOTO
------------------
-assets/ folder ma yi 2 ota screenshot thapnus (PNG, 16:10 ratio ramro):
+IMAGES
+------
+zip ma assets/ folder ma 2 ota photo chha:
   assets/inventory-screenshot.png
   assets/qms-screenshot.png
-Jaba samma photo hudaina, colorful design placeholder dekhinchha (kehi bigrinna).
-Clinical Lab ko photo (assets/lis-dashboard.png, lis-sample-report.png) purano site bata nai chalchha.
+Tinlai GitHub ko assets/ folder ma upload garnus (baki assets purano site bata nai chalchha).
+
+PAGE ORDER
+----------
+Banner -> Free Calculators & QC Tools -> Software -> Books -> Learning -> Contact
+
+YOUTUBE VIDEOS
+--------------
+home.js ko mathi "VIDEOS" list ma video haru chhan. Naya video thapna:
+  { id: 'VIDEO_ID', title: 'Video ko naam' },
+YouTube link  https://youtu.be/XXXXXXXXXXX  ma XXXXXXXXXXX nai VIDEO_ID ho.
+
+PRESENTATIONS
+-------------
+presentations/ folder ma slide image (slide-001.jpg ...) chhan, ra
+pres-viewer.css / pres-viewer.js le viewer chalauchha.
+4 ota *-presentation.html page naya viewer le replace gareko chha.
+QC / QA / TQM wala (qc-qa-tqm-presentation.html) abhilai purano nai chha.
