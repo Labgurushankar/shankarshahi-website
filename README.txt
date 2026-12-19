@@ -1,4 +1,4 @@
-SHANKAR SHAHI WEBSITE - UPDATE (v3)
+SHANKAR SHAHI WEBSITE - UPDATE (v4)
 ===================================
 
 GITHUB MA UPDATE GARNE TARIKA
@@ -20,7 +20,7 @@ presdata-*.js (4 ota)                  - tinai presentation ka slide haru (alag 
 
 Software ko 2 photo (Inventory, Quality Management) index.html bhitrai chha,
 tesaile assets/ ma upload garnu pardaina.
-Hero banner ko photo purano site ko  assets/shankar-shahi-home-hero.png  bata aauchha.
+Banner ko photo pani home.css bhitrai chha (assets ma upload garnu pardaina).
 
 QC / QA / TQM presentation abhilai purano page nai ho (tyo pahilai bata khulirakheko chha).
 

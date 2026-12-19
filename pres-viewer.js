@@ -60,7 +60,9 @@
     prev.disabled = n === 1;
     next.disabled = n === total;
     for (var k = 0; k < buttons.length; k++) buttons[k].classList.toggle('on', k === n - 1);
-    buttons[n - 1].scrollIntoView({ block: 'nearest', inline: 'center' });
+    var tb = buttons[n - 1];
+    thumbs.scrollTo({ left: tb.offsetLeft - (thumbs.clientWidth - tb.offsetWidth) / 2, behavior: 'smooth' });
+    window.scrollTo(0, 0);
     if (n < total) { var p = new Image(); p.src = src(n + 1); }
     if (n > 1) { var q = new Image(); q.src = src(n - 1); }
     try { history.replaceState(null, '', '#' + n); } catch (e) {}

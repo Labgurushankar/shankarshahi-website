@@ -1,5 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html{height:100%;overflow:hidden}
+body{height:100vh;height:100dvh}
 body{font-family:'Poppins','Noto Sans Devanagari',system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1437;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .pv-head{flex:none;display:flex;align-items:center;gap:12px;padding:8px 14px;background:linear-gradient(90deg,#0b1437,#27409e 70%,#7c3aed)}
 .pv-head a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;white-space:nowrap}
@@ -34,3 +35,6 @@ body{font-family:'Poppins','Noto Sans Devanagari',system-ui,-apple-system,Segoe 
   .pv-thumbs img{width:84px;height:48px}
   .pv-title{font-size:.88rem}
 }
+
+#viewer{flex:1;min-height:0;display:flex;flex-direction:column}
+.pv-stage img{min-height:0;min-width:0}
