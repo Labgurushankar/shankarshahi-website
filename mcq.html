@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB MCQ Practice | Shankar Shahi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">SHANKAR<span>SHAHI</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="mcq.html" class="active">LAB MCQ Practice</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Compact Header Banner -->
+  <section class="page-header">
+    <div class="container">
+      <h1>LAB MCQ Practice</h1>
+      <p>Select a subject, practice exam-focused questions, and track your accuracy in real time.</p>
+    </div>
+  </section>
+
+  <main class="container mcq-layout">
+    <!-- Top Performance & Graph Dashboard (Replaces 'Import Additional Question Bank') -->
+    <section class="dashboard-panel">
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-label">Attempted</span>
+          <strong id="stat-attempted">0</strong>
+        </div>
+        <div class="stat-box correct-box">
+          <span class="stat-label">Correct</span>
+          <strong id="stat-correct">0</strong>
+        </div>
+        <div class="stat-box wrong-box">
+          <span class="stat-label">Incorrect</span>
+          <strong id="stat-wrong">0</strong>
+        </div>
+        <div class="stat-box accuracy-box">
+          <span class="stat-label">Accuracy</span>
+          <strong id="stat-accuracy">0%</strong>
+        </div>
+      </div>
+
+      <div class="graph-card">
+        <div class="graph-header">
+          <h2>Subject-wise Performance Graph</h2>
+          <button id="reset-progress-btn" class="btn-small" type="button">Reset Progress</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="performanceChart" width="760" height="230" aria-label="Subject-wise MCQ Performance Bar Graph"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subject Filter Tabs -->
+    <section class="filter-bar" aria-label="Subject Filter">
+      <div id="subject-tabs" class="tabs"></div>
+    </section>
+
+    <!-- Quiz Card -->
+    <section class="quiz-card" id="quiz-container">
+      <div class="quiz-meta">
+        <span id="question-subject" class="badge">Subject</span>
+        <span id="question-counter" class="counter">Question 1 of 1</span>
+      </div>
+      <h2 id="question-text" class="question-text">Loading question...</h2>
+      <div id="options-list" class="options-list"></div>
+      <div id="explanation-box" class="explanation-box hidden"></div>
+
+      <div class="quiz-actions">
+        <button id="prev-btn" class="btn btn-outline-dark" type="button">&larr; Previous</button>
+        <button id="next-btn" class="btn btn-primary" type="button">Next Question &rarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Shankar Shahi | LAB MCQ Practice</p>
+    </div>
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/mcq.js"></script>
+</body>
+</html>
