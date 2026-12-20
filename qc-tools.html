@@ -1,327 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shankar Shahi | Senior Medical Laboratory Technologist & Quality Control Expert</title>
-<meta name="description" content="Official website of Mr. Shankar Shahi, Senior Medical Laboratory Technologist and Quality Control Expert with more than 20 years of experience in the medical laboratory field.">
-<meta name="keywords" content="Shankar Shahi, Medical Laboratory Technologist, Quality Control Expert, Laboratory Quality Management System, QMS, Internal Quality Control, External Quality Assessment, Laboratory SOP, Clinical Laboratory Nepal">
-<link rel="canonical" href="https://shankarshahi.com.np/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://shankarshahi.com.np/">
-<meta property="og:title" content="Shankar Shahi | Medical Laboratory Technologist & Quality Control Expert">
-<meta property="og:description" content="Laboratory quality management, clinical laboratory software, books, training materials and professional resources.">
-<meta property="og:image" content="https://shankarshahi.com.np/assets/shankar-shahi-home-hero.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive medical laboratory quality control calculators and tools">
+<title>Quality Control Tools | Shankar Shahi</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--teal:#087e8b;--bg:#f3f7fb;--ink:#243447;--muted:#62748a;--line:#d9e2ec;--green:#16834a;--red:#c62828;--amber:#a65b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:#fff;padding:25px 18px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}header h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:7px 0 0;color:#e4f1fb}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}.top a{color:#1769aa;text-decoration:none;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}nav a{background:#e5eef7;color:#174b75;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700}nav a:hover{background:#cfe2f4}
+section.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:0 3px 12px #17324d0b;scroll-margin-top:15px}
+h2{font-size:21px;color:var(--navy);margin:0 0 5px} .desc{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:13px;color:#334e68}input,select,textarea{width:100%;margin-top:5px;padding:10px;border:1px solid #bcccdc;border-radius:8px;font:inherit;background:#fff;color:#243447}
+textarea{min-height:85px;resize:vertical}.btn{border:0;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:13px}.btn:hover{filter:brightness(.93)}.out{margin-top:14px;padding:13px;border-radius:9px;background:#edf5fc;border-left:4px solid var(--blue);white-space:pre-wrap}.good{border-left-color:var(--green);background:#edf8f1}.warn{border-left-color:var(--amber);background:#fff7e8}.bad{border-left-color:var(--red);background:#fff0f0}.small{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:8px;border:1px solid var(--line);text-align:left}th{background:#edf3f8}canvas{width:100%;max-width:100%;height:300px;border:1px solid var(--line);border-radius:8px;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:600px){section.tool{padding:15px}nav a{font-size:12px;padding:7px 9px}}
+</style>
 </head>
-<body id="home">
+<body>
+<header><div class="wrap"><h1>Laboratory Quality Control Tools</h1><p>Practical calculators for Internal QC, method verification and quality monitoring</p></div></header>
+<main class="wrap">
+<div class="top"><a href="index.html">← Back to Shankar Shahi Home</a><span class="small">Calculations are performed locally in your browser; entered values are not uploaded.</span></div>
+<nav>
+<a href="#iqc-tool">Internal QC</a><a href="#lj-tool">Levey-Jennings</a><a href="#daily-repeat-tool">Daily Repeat</a><a href="#lot-tool">Lot-to-Lot</a><a href="#method-tool">Method Verification</a><a href="#unit-tool">Unit Converter</a><a href="#critical-tool">Critical Values</a><a href="#westgard-tool">Westgard Rules</a><a href="#troubleshooting-tool">Troubleshooting</a>
+</nav>
 
-<!-- ================= HEADER ================= -->
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#home"><b>SS</b> Shankar Shahi</a>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
-    <nav id="nav">
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#tools">Calculators</a></li>
-        <li><a href="#books">Books</a></li>
-        <li><a href="#learn">Learn</a></li>
-        <li><a href="virtual-lab.html">🔬 Virtual Lab</a></li>
-        <li><a class="hot" href="lab-mcq-practice.html">🔥 MCQ Practice</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<section class="tool" id="iqc-tool"><h2>1. Internal Quality Control</h2><p class="desc">Calculate mean, sample SD, CV%, bias% and SDI from QC observations or supplied target values.</p>
+<div class="grid">
+<label>QC observations (comma or space separated)<textarea id="iqVals" placeholder="e.g. 98, 101, 100, 99, 102"></textarea></label>
+<label>Peer / assigned target mean<input id="iqTarget" type="number" step="any" placeholder="Optional"></label>
+<label>Peer / assigned SD<input id="iqPeerSD" type="number" step="any" placeholder="Optional"></label>
+</div><button class="btn" onclick="calcIQC()">Calculate IQC</button><div id="iqOut" class="out">Enter at least two QC observations.</div></section>
 
-<!-- ================= HERO ================= -->
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <span class="pill">🩺 Senior Medical Laboratory Technologist · 20+ Years</span>
-      <h1>Making Laboratory <span>Quality Practical</span></h1>
-      <p>Quality control expert from Nepal. Free QC tools, laboratory software, practical books and learning resources, built for real day-to-day laboratory work.</p>
-      <div class="btns">
-        <a class="btn p" href="#software">💻 Explore Software</a>
-        <a class="btn w" href="#tools">🧮 Free Calculators</a>
-        <a class="btn o" href="lab-mcq-practice.html">🧬 MCQ Practice</a>
-      </div>
-    </div>
-    <div class="heroimg">
-      <img src="assets/shankar-shahi-home-hero.png" alt="Shankar Shahi - Senior Medical Laboratory Technologist and Quality Control Expert">
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b>20+</b><small>Years in Laboratory</small></div>
-      <div class="stat"><b>3</b><small>Laboratory Software</small></div>
-      <div class="stat"><b>3</b><small>Digital Books</small></div>
-      <div class="stat"><b>15+</b><small>Free Calculators &amp; Tools</small></div>
-    </div>
-  </div>
-</div>
+<section class="tool" id="lj-tool"><h2>2. Levey-Jennings Chart</h2><p class="desc">Plot sequential QC results against the calculated mean and ±1, ±2 and ±3 SD limits.</p>
+<label>QC results in chronological order<textarea id="ljVals" placeholder="e.g. 99, 101, 100, 98, 102, 103, 97"></textarea></label>
+<button class="btn" onclick="drawLJ()">Generate Levey-Jennings Chart</button><div id="ljOut" class="out">Enter at least two values to plot the chart.</div><canvas id="ljCanvas" width="1000" height="340" aria-label="Levey-Jennings chart"></canvas></section>
 
-<!-- ================= QUICK ACCESS ================= -->
-<section class="quick">
-  <div class="wrap grid">
-    <a class="q q1" href="lab-mcq-practice.html"><i>🔥</i><div><b>MCQ Practice</b><small>Entrance &amp; licensing exam preparation</small></div></a>
-    <a class="q q2" href="virtual-lab.html"><i>🔬</i><div><b>Virtual Lab</b><small>Learn laboratory practice online</small></div></a>
-    <a class="q q3" href="tb-lqas-form.html"><i>📝</i><div><b>TB LQAS</b><small>LQAS form for TB laboratories</small></div></a>
-  </div>
-</section>
+<section class="tool" id="daily-repeat-tool"><h2>3. Daily Repeatability Check</h2><p class="desc">Assess repeat measurements from the same sample under the same conditions. Use the laboratory's predefined acceptance criteria.</p>
+<label>Repeated measurements<textarea id="repVals" placeholder="e.g. 101, 100, 102, 101, 99"></textarea></label>
+<div class="grid"><label>Allowable CV% (optional)<input id="repAllow" type="number" step="any" placeholder="e.g. 3"></label><label>Number of repeats<input id="repN" type="number" min="2" placeholder="Auto from values"></label></div>
+<button class="btn" onclick="calcRepeat()">Calculate Repeatability</button><div id="repOut" class="out">Enter repeat measurements.</div></section>
 
-<!-- ================= SOFTWARE ================= -->
-<section id="software">
-  <div class="wrap">
-    <div class="sh">
-      <span class="tag">My Software</span>
-      <h2>Laboratory Software for Windows</h2>
-      <p>Practical desktop software built around real laboratory workflows. Download, try, and ask for support on WhatsApp.</p>
-    </div>
+<section class="tool" id="lot-tool"><h2>4. Lot-to-Lot Verification</h2><p class="desc">Compare old and new reagent/control lot results using paired measurements. Review clinical significance and predefined acceptance limits.</p>
+<div class="grid"><label>Old lot results<textarea id="oldLot" placeholder="e.g. 100, 102, 99, 101"></textarea></label><label>New lot results<textarea id="newLot" placeholder="e.g. 103, 101, 100, 104"></textarea></label><label>Allowable difference % (optional)<input id="lotAllow" type="number" step="any" placeholder="e.g. 5"></label></div>
+<button class="btn" onclick="calcLot()">Compare Lots</button><div id="lotOut" class="out">Enter equal numbers of paired old and new lot results.</div></section>
 
-    <!-- ---------- 1. INVENTORY ---------- -->
-    <article class="sw inv">
-      <div class="info">
-        <span class="badge">🎁 LIMITED OFFER · FREE DOWNLOAD</span>
-        <h3>Shankar Inventory Software</h3>
-        <p>Keep reagents, stock and expiry under control, without registers and guesswork.</p>
-        <ul class="feat">
-          <li><b>Reagent Master</b> <span>– reagents, kits and consumables list</span></li>
-          <li><b>Stock Received</b> <span>– record every incoming stock entry</span></li>
-          <li><b>Stock Consumed</b> <span>– track daily usage</span></li>
-          <li><b>Physical Count</b> <span>– compare system stock with actual stock</span></li>
-          <li><b>Expiry Tracking</b> <span>– know what expires and when</span></li>
-          <li><b>Inventory Reports</b> <span>– printable stock and usage reports</span></li>
-        </ul>
-        <div class="btns">
-          <!-- PASTE your Google Drive link for Inventory Software below (currently the combined suite link) -->
-          <a class="btn w" href="https://drive.google.com/file/d/1Vz2tIhMbhSh_EAi8V5S-iqh6DRYjzKAD/view?usp=drivesdk" target="_blank" rel="noopener">⬇ Download Inventory Software</a>
-          <a class="btn o" href="https://wa.me/9779841467187?text=Hello%20Mr%20Shankar%20Shahi%2C%20I%20need%20support%20for%20Shankar%20Inventory%20Software." target="_blank" rel="noopener">💬 Get Support</a>
-        </div>
-      </div>
-      <div class="shotwrap">
-        <div class="shot">
-          <div class="bar"><i></i><i></i><i></i><span>Shankar Inventory Software</span></div>
-          <div class="screen">
-            <div class="fake"><s></s><div class="g"><b></b><b></b><b></b><em></em><em></em></div></div>
-            <img src="assets/inventory-screenshot.png" alt="Shankar Inventory Software screenshot" loading="lazy" onerror="this.remove()">
-          </div>
-        </div>
-      </div>
-    </article>
+<section class="tool" id="method-tool"><h2>5. Method Verification</h2><p class="desc">Estimate sigma from total allowable error, observed bias and imprecision. Confirm the source and suitability of TEa before interpretation.</p>
+<div class="grid"><label>TEa (%)<input id="te" type="number" step="any"></label><label>Bias (%)<input id="bias" type="number" step="any"></label><label>CV / imprecision (%)<input id="cv" type="number" step="any"></label></div>
+<button class="btn" onclick="calcMethod()">Calculate Sigma</button><div id="methodOut" class="out">Enter TEa, bias and CV%.</div></section>
 
-    <!-- ---------- 2. QUALITY MANAGEMENT ---------- -->
-    <article class="sw qms rev">
-      <div class="info">
-        <span class="badge">🎁 LIMITED OFFER · FREE DOWNLOAD</span>
-        <h3>Shankar Quality Management Software</h3>
-        <p>QC, documents and quality records in one place. Practical and audit-ready.</p>
-        <ul class="feat two">
-          <li><b>Internal QC</b> <span>– Mean, SD, CV%, Bias%, SDI</span></li>
-          <li><b>Levey-Jennings</b> <span>– charts with ±1/2/3 SD</span></li>
-          <li><b>Westgard Rules</b> <span>– practical rule evaluation</span></li>
-          <li><b>Test &amp; Control Master</b> <span>– tests, analyzers, lots, expiry</span></li>
-          <li><b>Lot-to-Lot Verification</b> <span>– old vs new lot</span></li>
-          <li><b>ILC &amp; EQA</b> <span>– comparison and assessment records</span></li>
-          <li><b>Equipment &amp; Maintenance</b> <span>– service dates and records</span></li>
-          <li><b>SOP, Documents &amp; CAPA</b> <span>– nonconformity support</span></li>
-          <li><b>Reports &amp; PDF</b> <span>– date/test-wise printable reports</span></li>
-        </ul>
-        <div class="btns">
-          <!-- PASTE your Google Drive link for Quality Management Software below (currently the combined suite link) -->
-          <a class="btn w" href="https://drive.google.com/file/d/1Vz2tIhMbhSh_EAi8V5S-iqh6DRYjzKAD/view?usp=drivesdk" target="_blank" rel="noopener">⬇ Download QMS Software</a>
-          <a class="btn o" href="https://wa.me/9779841467187?text=Hello%20Mr%20Shankar%20Shahi%2C%20I%20need%20support%20for%20Shankar%20Quality%20Management%20Software." target="_blank" rel="noopener">💬 Get Support</a>
-        </div>
-      </div>
-      <div class="shotwrap">
-        <div class="shot">
-          <div class="bar"><i></i><i></i><i></i><span>Shankar Quality Management Software</span></div>
-          <div class="screen">
-            <div class="fake"><s></s><div class="g"><b></b><b></b><b></b><em></em><em></em></div></div>
-            <img src="assets/qms-screenshot.png" alt="Shankar Quality Management Software screenshot" loading="lazy" onerror="this.remove()">
-          </div>
-        </div>
-      </div>
-    </article>
+<section class="tool" id="unit-tool"><h2>6. Laboratory Unit Converter</h2><p class="desc">Common clinical chemistry conversions. Conversion factors are approximate and should be checked against the laboratory's reporting convention.</p>
+<div class="grid"><label>Analyte<select id="analyte"><option value="glucose">Glucose</option><option value="chol">Cholesterol</option><option value="tg">Triglycerides</option><option value="urea">Urea</option><option value="creat">Creatinine</option><option value="bilirubin">Bilirubin</option></select></label><label>Value<input id="unitVal" type="number" step="any" placeholder="Enter value"></label><label>Convert from<select id="unitFrom"><option value="si">Conventional unit</option><option value="conv">SI unit</option></select></label></div>
+<button class="btn" onclick="convertUnit()">Convert</button><div id="unitOut" class="out">Choose analyte and enter a value.</div><p class="small">Conventional → SI factors: glucose 0.0555; cholesterol 0.02586; triglycerides 0.01129; urea 0.1665; creatinine 88.4; bilirubin 17.1. For creatinine and bilirubin, conventional units are mg/dL and SI units are µmol/L; urea conventional unit is mg/dL and SI is mmol/L.</p></section>
 
-    <!-- ---------- 3. CLINICAL LABORATORY ---------- -->
-    <article class="sw lis">
-      <div class="info">
-        <span class="badge">⭐ 90-DAY FREE TRIAL · LATEST VERSION</span>
-        <h3>Shankar Clinical Laboratory Software</h3>
-        <p>From patient registration to a professional laboratory report, in one practical workflow.</p>
-        <ul class="feat two">
-          <li><b>Dashboard</b> <span>– patients, pending, revenue, dues</span></li>
-          <li><b>Patient Registration</b> <span>– details and requested tests</span></li>
-          <li><b>Sample Collection</b> <span>– track collection</span></li>
-          <li><b>Billing &amp; Payments</b> <span>– paid, due, bill reprint</span></li>
-          <li><b>Result Entry</b> <span>– follow pending results</span></li>
-          <li><b>Verification</b> <span>– review before final report</span></li>
-          <li><b>Professional PDF Reports</b> <span>– branding, barcode, signatories</span></li>
-          <li><b>Test Master &amp; Templates</b> <span>– units, ranges, methods</span></li>
-          <li><b>Search &amp; Reprint</b> <span>– find old records fast</span></li>
-          <li><b>Data Backup</b> <span>– keep your records safe</span></li>
-        </ul>
-        <div class="btns">
-          <a class="btn w" href="https://drive.google.com/file/d/15Ol-QnzqMXy0_k3MlJNqVbXJm6lJHeFz/view?usp=sharing" target="_blank" rel="noopener">⬇ Download Clinical Lab Software</a>
-          <a class="btn o" href="https://youtu.be/r0Kp_xV3FmA" target="_blank" rel="noopener">▶ Tutorial (नेपाली)</a>
-        </div>
-      </div>
-      <div class="shotwrap">
-        <div class="shot">
-          <div class="bar"><i></i><i></i><i></i><span>Shankar Clinical Laboratory Software</span></div>
-          <div class="screen">
-            <div class="fake"><s></s><div class="g"><b></b><b></b><b></b><em></em><em></em></div></div>
-            <img src="assets/lis-dashboard.png" alt="Shankar Clinical Laboratory LIS dashboard" loading="lazy" onerror="this.remove()">
-          </div>
-        </div>
-        <a class="shot2" href="assets/lis-sample-report.png" target="_blank" rel="noopener"><img src="assets/lis-sample-report.png" alt="Sample laboratory report" loading="lazy" onerror="this.parentNode.remove()"></a>
-      </div>
-    </article>
-  </div>
-</section>
+<section class="tool" id="critical-tool"><h2>7. Critical Values Reference</h2><p class="desc">Illustrative adult alert-value examples only. Each laboratory must approve and maintain its own critical limits based on patient population, clinical services and local policy.</p>
+<table><thead><tr><th>Test</th><th>Illustrative low alert</th><th>Illustrative high alert</th><th>Unit</th></tr></thead><tbody>
+<tr><td>Glucose</td><td>≤ 2.8</td><td>≥ 22.2</td><td>mmol/L</td></tr><tr><td>Potassium</td><td>≤ 2.5</td><td>≥ 6.5</td><td>mmol/L</td></tr><tr><td>Sodium</td><td>≤ 120</td><td>≥ 160</td><td>mmol/L</td></tr><tr><td>Haemoglobin</td><td>≤ 5.0</td><td>—</td><td>g/dL</td></tr><tr><td>Platelets</td><td>≤ 20</td><td>≥ 1000</td><td>×10⁹/L</td></tr><tr><td>WBC</td><td>≤ 2.0</td><td>≥ 50</td><td>×10⁹/L</td></tr><tr><td>Calcium (total)</td><td>≤ 1.5</td><td>≥ 3.5</td><td>mmol/L</td></tr></tbody></table>
+<div class="out warn">Important: Do not use these example values as a substitute for your institution's approved critical-value list. Verify the result, assess specimen integrity, document notification and follow escalation policy.</div></section>
 
-<!-- ================= CALCULATORS ================= -->
-<section id="tools" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sh">
-      <span class="tag">Free Tools</span>
-      <h2>Laboratory Calculators &amp; QC Tools</h2>
-      <p>Quick, free tools for daily laboratory reporting and quality control.</p>
-    </div>
+<section class="tool" id="westgard-tool"><h2>8. Westgard Rules Checker</h2><p class="desc">Evaluate a current control result and optional recent results against a target mean and SD. This is a decision-support aid, not a replacement for the laboratory's QC procedure.</p>
+<div class="grid"><label>Target mean<input id="wgMean" type="number" step="any"></label><label>SD<input id="wgSD" type="number" step="any"></label><label>Current QC result<input id="wgCurrent" type="number" step="any"></label></div>
+<label>Previous QC results (oldest to newest, optional)<textarea id="wgPrev" placeholder="e.g. 101, 102, 103"></textarea></label>
+<button class="btn" onclick="checkWestgard()">Check Rules</button><div id="wgOut" class="out">Enter mean, SD and current QC result.</div></section>
 
-    <div class="sub">🩺 Clinical Laboratory Calculators</div>
-    <div class="tools">
-      <a class="tool" style="--c:#e11d48" href="calculators/ldl-vldl.html"><i>🫀</i><div><b>LDL / VLDL</b><small>Friedewald LDL-C, VLDL, non-HDL</small></div></a>
-      <a class="tool" style="--c:#dc2626" href="calculators/pt-inr.html"><i>🩸</i><div><b>PT / INR</b><small>INR from PT, mean normal PT, ISI</small></div></a>
-      <a class="tool" style="--c:#f59e0b" href="calculators/upcr.html"><i>🧪</i><div><b>Urine Protein / Creatinine</b><small>Spot uPCR ratio</small></div></a>
-      <a class="tool" style="--c:#0ea5a4" href="calculators/uacr.html"><i>🧫</i><div><b>Urine Albumin / Creatinine</b><small>uACR and albuminuria category</small></div></a>
-      <a class="tool" style="--c:#2563eb" href="calculators/egfr.html"><i>🫘</i><div><b>eGFR</b><small>2021 CKD-EPI, race-free</small></div></a>
-      <a class="tool" style="--c:#7c3aed" href="red-cell-indices.html"><i>🔴</i><div><b>Red Cell Indices</b><small>MCV, MCH, MCHC</small></div></a>
-    </div>
-
-    <div class="sub">📊 Quality Control Tools</div>
-    <div class="tools">
-      <a class="tool" style="--c:#2563eb" href="qc-tools.html#iqc-tool"><i>📊</i><div><b>Internal QC</b><small>Mean, SD, CV%, Bias, SDI</small></div></a>
-      <a class="tool" style="--c:#16a34a" href="qc-tools.html#lj-tool"><i>📈</i><div><b>Levey-Jennings</b><small>QC chart with SD limits</small></div></a>
-      <a class="tool" style="--c:#f97316" href="qc-tools.html#daily-repeat-tool"><i>🔁</i><div><b>Daily Repeat</b><small>Precision and repeat check</small></div></a>
-      <a class="tool" style="--c:#ec4899" href="qc-tools.html#lot-tool"><i>🧪</i><div><b>Lot-to-Lot</b><small>Old lot vs new lot</small></div></a>
-      <a class="tool" style="--c:#4338ca" href="qc-tools.html#method-tool"><i>🧮</i><div><b>Method Verification</b><small>Precision, bias, TEa, sigma</small></div></a>
-      <a class="tool" style="--c:#0d9488" href="qc-tools.html#unit-tool"><i>🔄</i><div><b>Unit Converter</b><small>Routine lab unit conversion</small></div></a>
-      <a class="tool" style="--c:#dc2626" href="qc-tools.html#critical-tool"><i>🚨</i><div><b>Critical Values</b><small>Quick alert-limit reference</small></div></a>
-      <a class="tool" style="--c:#7c3aed" href="qc-tools.html#westgard-tool"><i>⚖️</i><div><b>Westgard Rules</b><small>Rule checker and decision help</small></div></a>
-      <a class="tool" style="--c:#b45309" href="qc-tools.html#troubleshooting-tool"><i>🛠️</i><div><b>Troubleshooting</b><small>Likely errors, first actions</small></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BOOKS ================= -->
-<section id="books" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sh">
-      <span class="tag">Digital Books</span>
-      <h2>Books by Shankar Shahi</h2>
-      <p>First Edition 2026 · Digital PDF copies at student-friendly prices.</p>
-    </div>
-    <div class="books">
-      <div class="book b1">
-        <div class="top2"><span class="price">Rs. 100</span><img src="assets/clinical-correlation-book-cover.png" alt="Clinical Correlation of Laboratory Findings"></div>
-        <div class="bd">
-          <h3>Clinical Correlation of Laboratory Findings</h3>
-          <p>☕ दुई कप चियाको मूल्यमा! A practical pocket guide with pattern-based interpretation, key possibilities and what to check next.</p>
-          <div class="btns">
-            <a class="btn line" href="downloads/clinical-correlation-preview.pdf" target="_blank" rel="noopener">Preview</a>
-            <a class="btn dark" href="https://wa.me/9779841467187?text=Hello%20Mr%20Shankar%20Shahi%2C%20I%20would%20like%20the%20digital%20PDF%20of%20Clinical%20Correlation%20of%20Laboratory%20Findings%20for%20Rs.%20100.%20I%20will%20send%20my%20eSewa%20payment%20proof%20here." target="_blank" rel="noopener">Buy · Rs. 100</a>
-          </div>
-        </div>
-      </div>
-      <div class="book b2">
-        <div class="top2"><span class="price">Rs. 200</span><img src="assets/practical-qms-cover.jpg" alt="Practical Quality Management in the Medical Laboratory"></div>
-        <div class="bd">
-          <h3>Practical Quality Management in the Medical Laboratory</h3>
-          <p>IQC, Levey-Jennings, Westgard rules, troubleshooting, SOPs, CAPA, EQA and ready-to-use checklists with worked examples.</p>
-          <div class="btns">
-            <a class="btn line" href="downloads/practical-qms-preview.pdf" target="_blank" rel="noopener">Preview</a>
-            <a class="btn dark" href="https://wa.me/9779841467187?text=Hello%20Mr%20Shankar%20Shahi%2C%20I%20would%20like%20the%20digital%20PDF%20of%20Practical%20Quality%20Management%20in%20the%20Medical%20Laboratory%20for%20Rs.%20200.%20I%20will%20send%20my%20eSewa%20payment%20proof%20here." target="_blank" rel="noopener">Buy · Rs. 200</a>
-          </div>
-        </div>
-      </div>
-      <div class="book b3">
-        <div class="top2"><span class="price">Rs. 150</span><img src="assets/body-fluid-analysis-cover.jpg" alt="Comprehensive Manual of Body Fluid Analysis"></div>
-        <div class="bd">
-          <h3>Comprehensive Manual of Body Fluid Analysis</h3>
-          <p>Synovial, ascitic, pleural, CSF, pericardial fluids, semen, urine and stool: procedures, calculations and reporting. 141 pages.</p>
-          <div class="btns">
-            <a class="btn line" href="downloads/body-fluid-analysis-preview.pdf" target="_blank" rel="noopener">Preview 71 pages</a>
-            <a class="btn dark" href="https://wa.me/9779841467187?text=Hello%20Mr%20Shankar%20Shahi%2C%20I%20would%20like%20the%20digital%20PDF%20of%20Comprehensive%20Manual%20of%20Body%20Fluid%20Analysis%20for%20Rs.%20150.%20I%20will%20send%20my%20eSewa%20payment%20proof%20here." target="_blank" rel="noopener">Buy · Rs. 150</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="buy">
-      <img src="assets/esewa-qr-shankar-shahi.jpeg" alt="eSewa QR - Shankar Shahi">
-      <div>
-        <h3>How to buy a digital book</h3>
-        <ol>
-          <li>Pay the book price via eSewa (scan the QR).</li>
-          <li>Press the <b>Buy</b> button on the book and send your payment screenshot or transaction ID on WhatsApp.</li>
-          <li>Get the private PDF download link after payment confirmation.</li>
-        </ol>
-        <span class="num">eSewa: Shankar Shahi · 9841467187</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= LEARN ================= -->
-<section id="learn" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sh">
-      <span class="tag">Learning Resources</span>
-      <h2>Presentations, SOP &amp; Videos</h2>
-      <p>Read laboratory and quality-management presentations online.</p>
-    </div>
-    <div class="learn">
-      <a class="lc" style="--c:#2563eb" href="qc-qa-tqm-presentation.html"><em>64 slides</em><b>QC / QA / TQM</b><small>Quality control, assurance and total quality management</small></a>
-      <a class="lc" style="--c:#16a34a" href="standard-calibrator-control-presentation.html"><em>22 slides</em><b>Standard, Calibrator &amp; Control</b><small>Differences and laboratory use</small></a>
-      <a class="lc" style="--c:#f97316" href="patient-preparation-presentation.html"><em>27 slides</em><b>Patient Preparation &amp; Order of Draw</b><small>Preparation and venous blood collection</small></a>
-      <a class="lc" style="--c:#ec4899" href="qc-sera-monitoring-presentation.html"><em>49 slides</em><b>QC Sera Preparation &amp; Monitoring</b><small>Preparation, use and result monitoring</small></a>
-      <a class="lc" style="--c:#7c3aed" href="sop-presentation.html"><em>34 slides</em><b>Standard Operating Procedure (SOP)</b><small>Structure, components and development</small></a>
-      <a class="lc" style="--c:#0d9488" href="downloads/sample-sop-glucose-god-pod.pdf" target="_blank" rel="noopener"><em>FREE PDF</em><b>Sample SOP: Glucose (GOD-POD)</b><small>Standard SOP format with document control</small></a>
-    </div>
-
-    <div class="yt">
-      <div>
-        <h3>▶ Lab Guru Shankar on YouTube</h3>
-        <p>Software tutorials, laboratory quality and practical learning videos.</p>
-      </div>
-      <div class="btns">
-        <a class="btn w" style="color:#dc2626" href="https://www.youtube.com/@labgurushankar" target="_blank" rel="noopener">Visit Channel</a>
-        <a class="btn o" href="https://youtu.be/r0Kp_xV3FmA" target="_blank" rel="noopener">Watch LIS Tutorial</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<div class="contact" id="contact">
-  <div class="wrap">
-    <h2>Let's Connect</h2>
-    <p>Laboratory education, quality management, books, software support and professional collaboration. Kathmandu, Nepal.</p>
-    <div class="btns">
-      <a class="btn g" href="https://wa.me/9779841467187" target="_blank" rel="noopener">💬 WhatsApp</a>
-      <a class="btn w" style="color:#dc2626" href="https://www.youtube.com/@labgurushankar" target="_blank" rel="noopener">▶ YouTube</a>
-    </div>
-  </div>
-</div>
-<footer>© <span id="yr">2026</span> Shankar Shahi · Laboratory &amp; Quality Management</footer>
-
-<script src="home.js"></script>
-</body>
-</html>
+<section class="tool" id="troubleshooting-tool"><h2>9. QC Troubleshooting Guide</h2><p class="desc">Select the observed QC pattern to see common causes and first actions.</p>
+<label>Observed pattern<select id="trouble"><option value="shift">Shift – consecutive results on one side of mean</option><option value="trend">Trend – consecutive increase or decrease</option><option value="random">Random error / isolated outlier</option><option value="high">Both control levels high</option><option value="low">Both control levels low</option><option value="one">Only one control level out</option></select></label>
+<button class="btn" onclick="showTrouble()">Show troubleshooting steps</button><div id="troubleOut" class="out">Select a QC pattern.</div></section>
+<p class="small">Educational tool. Apply current manufacturer instructions, validated methods, laboratory SOPs and approved acceptance criteria.</p>
+</main><footer>© Shankar Shahi · Laboratory Quality Control Tools</footer>
+<script>
+function nums(id){return (document.getElementById(id).value.match(/[-+]?(?:\d*\.)?\d+(?:e[-+]?\d+)?/gi)||[]).map(Number).filter(Number.isFinite)}
+function stats(a){let n=a.length,m=a.reduce((x,y)=>x+y,0)/n,s=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(n-1));return {n,m,s,cv:m!==0?Math.abs(s/m*100):NaN}}
+function show(id,msg,kind=''){let e=document.getElementById(id);e.className='out '+kind;e.textContent=msg}
+function fmt(x,d=3){return Number.isFinite(x)?x.toFixed(d):'Not calculable'}
+function calcIQC(){let a=nums('iqVals');if(a.length<2)return show('iqOut','Please enter at least two valid QC observations.','warn');let q=stats(a),t=Number(document.getElementById('iqTarget').value),ps=Number(document.getElementById('iqPeerSD').value),bias=Number.isFinite(t)&&t!==0?(q.m-t)/t*100:NaN,sdi=Number.isFinite(ps)&&ps>0?(q.m-t)/ps:NaN;show('iqOut',`Number of observations: ${q.n}\nMean: ${fmt(q.m)}\nSample SD: ${fmt(q.s)}\nCV%: ${fmt(q.cv)}${Number.isFinite(t)?'\nAssigned target: '+fmt(t)+'\nBias%: '+fmt(bias):''}${Number.isFinite(sdi)?'\nSDI: '+fmt(sdi):''}`,'good')}
+function drawLJ(){let a=nums('ljVals');if(a.length<2)return show('ljOut','Enter at least two QC values.','warn');let q=stats(a),c=document.getElementById('ljCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,p=45;ctx.clearRect(0,0,w,h);let min=Math.min(...a,q.m-3*q.s),max=Math.max(...a,q.m+3*q.s);if(min===max){min-=1;max+=1}let y=v=>h-p-(v-min)/(max-min)*(h-2*p),x=i=>p+i*(w-2*p)/Math.max(1,a.length-1);ctx.font='14px Arial';ctx.strokeStyle='#d9e2ec';ctx.fillStyle='#52677d';for(let k=0;k<=6;k++){let v=min+(max-min)*k/6,yy=y(v);ctx.beginPath();ctx.moveTo(p,yy);ctx.lineTo(w-p,yy);ctx.stroke();ctx.fillText(v.toFixed(2),4,yy+4)}[-3,-2,-1,0,1,2,3].forEach(z=>{ctx.beginPath();ctx.setLineDash(z===0?[]:[6,5]);ctx.strokeStyle=z===0?'#1769aa':(Math.abs(z)===3?'#c62828':'#7b9bb8');ctx.moveTo(p,y(q.m+z*q.s));ctx.lineTo(w-p,y(q.m+z*q.s));ctx.stroke();ctx.setLineDash([])});ctx.beginPath();ctx.strokeStyle='#087e8b';ctx.lineWidth=2;a.forEach((v,i)=>{if(i===0)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v))});ctx.stroke();a.forEach((v,i)=>{ctx.beginPath();ctx.fillStyle=Math.abs((v-q.m)/q.s)>=3?'#c62828':'#087e8b';ctx.arc(x(i),y(v),4,0,Math.PI*2);ctx.fill()});show('ljOut',`n=${q.n} | Mean=${fmt(q.m)} | SD=${fmt(q.s)} | CV=${fmt(q.cv)}%`,'good')}
+function calcRepeat(){let a=nums('repVals');if(a.length<2)return show('repOut','Enter at least two repeat measurements.','warn');let q=stats(a),lim=Number(document.getElementById('repAllow').value),pass=Number.isFinite(lim)&&lim>0;show('repOut',`n=${q.n}\nMean=${fmt(q.m)}\nSD=${fmt(q.s)}\nCV=${fmt(q.cv)}%${pass?'\nAllowable CV='+fmt(lim)+'%\nAssessment: '+(q.cv<=lim?'Within entered limit':'Exceeds entered limit'):''}` ,pass?(q.cv<=lim?'good':'bad'):'good')}
+function calcLot(){let a=nums('oldLot'),b=nums('newLot');if(a.length<2||a.length!==b.length)return show('lotOut','Enter at least two paired results in each field; both lists must have equal length.','warn');let oa=stats(a),nb=stats(b),diff=b.map((v,i)=>v-a[i]),d=stats(diff),pct=oa.m!==0?d.m/oa.m*100:NaN,lim=Number(document.getElementById('lotAllow').value),has=Number.isFinite(lim)&&lim>0;show('lotOut',`Paired observations: ${a.length}\nOld lot mean: ${fmt(oa.m)}\nNew lot mean: ${fmt(nb.m)}\nMean paired difference: ${fmt(d.m)}\nMean difference (% of old lot mean): ${fmt(pct)}%${has?'\nEntered allowable difference: '+fmt(lim)+'%\nAssessment: '+(Math.abs(pct)<=lim?'Within entered limit':'Exceeds entered limit'):''}\nReview individual differences, concentration range and clinical significance before accepting the new lot.`,has?(Math.abs(pct)<=lim?'good':'bad'):'good')}
+function calcMethod(){let te=Number(document.getElementById('te').value),b=Math.abs(Number(document.getElementById('bias').value)),cv=Number(document.getElementById('cv').value);if(!(te>0)||!(cv>0)||!Number.isFinite(b))return show('methodOut','Enter valid TEa > 0, bias and CV% > 0.','warn');let s=(te-b)/cv;show('methodOut',`Sigma metric = (TEa − |Bias|) / CV\nSigma = (${fmt(te)} − ${fmt(b)}) / ${fmt(cv)} = ${fmt(s,2)}\n${s>=6?'High performance (≥6σ)':s>=5?'Good performance (5 to <6σ)':s>=4?'Marginal performance (4 to <5σ)':s>=3?'Low performance (3 to <4σ)':'Poor performance (<3σ)'}\nUse consistent units and a clinically justified TEa source.`,s>=5?'good':s>=3?'warn':'bad')}
+function convertUnit(){let a=document.getElementById('analyte').value,v=Number(document.getElementById('unitVal').value),from=document.getElementById('unitFrom').value;if(!Number.isFinite(v))return show('unitOut','Enter a valid numeric value.','warn');let f={glucose:.0555,chol:.02586,tg:.01129,urea:.1665,creat:88.4,bilirubin:17.1}[a],name={glucose:'Glucose',chol:'Cholesterol',tg:'Triglycerides',urea:'Urea',creat:'Creatinine',bilirubin:'Bilirubin'}[a],res=from==='si'?v*f:v/f,fromU=from==='si'?(a==='glucose'||a==='chol'||a==='tg'||a==='urea'?'mg/dL':'mg/dL'):(a==='glucose'||a==='chol'||a==='tg'||a==='urea'?'mmol/L':'µmol/L'),toU=from==='si'?(a==='creat'||a==='bilirubin'?'µmol/L':'mmol/L'):'mg/dL';show('unitOut',`${name}: ${v} ${fromU} = ${fmt(res,4)} ${toU}`,'good')}
+function checkWestgard(){let m=Number(document.getElementById('wgMean').value),s=Number(document.getElementById('wgSD').value),cur=Number(document.getElementById('wgCurrent').value),prev=nums('wgPrev');if(!(s>0)||!Number.isFinite(m)||!Number.isFinite(cur))return show('wgOut','Enter valid mean, SD > 0 and current QC result.','warn');let all=[...prev,cur],z=all.map(v=>(v-m)/s),zc=z[z.length-1],rules=[];if(Math.abs(zc)>=3)rules.push('1₃s: Reject – one result beyond ±3 SD');else if(Math.abs(zc)>=2)rules.push('1₂s: Warning – one result beyond ±2 SD');if(all.length>=2&&Math.abs(z[z.length-1])>=2&&Math.abs(z[z.length-2])>=2&&Math.sign(z[z.length-1])===Math.sign(z[z.length-2]))rules.push('2₂s: Reject – two consecutive results beyond 2 SD on same side');if(all.length>=2&&Math.abs(z[z.length-1]-z[z.length-2])>=4)rules.push('R₄s: Reject – difference of at least 4 SD between consecutive results');if(all.length>=4&&z.slice(-4).every(v=>Math.abs(v)>=1)&&z.slice(-4).every(v=>Math.sign(v)===Math.sign(z[z.length-1])))rules.push('4₁s: Reject – four consecutive results beyond 1 SD on same side');if(all.length>=10&&z.slice(-10).every(v=>Math.sign(v)===Math.sign(z[z.length-1])))rules.push('10x: Reject – ten consecutive results on one side of mean');if(!rules.length)rules.push('No listed rule triggered by the values entered. Continue routine QC review.');show('wgOut',`Current z-score: ${fmt(zc,2)} SD\n${rules.join('\n')}\n\nOnly apply multi-rule evaluation when the required control levels and sequence are represented.`,rules.some(x=>x.startsWith('1₃s')||x.startsWith('2₂s')||x.startsWith('R₄s')||x.startsWith('4₁s')||x.startsWith('10x'))?'bad':'warn')}
+function showTrouble(){let data={shift:'Possible causes: calibration change, reagent lot change, control lot change, instrument maintenance, temperature change or systematic bias.\nFirst actions: stop result release as required by SOP; review calibration, reagent/control lots, maintenance and both QC levels; repeat QC after corrective action and document.',trend:'Possible causes: gradual reagent deterioration, lamp/electrode ageing, calibration drift, probe contamination or environmental change.\nFirst actions: inspect trends, reagent stability, calibration history, maintenance and temperature; perform corrective action and verify QC before release.',random:'Possible causes: pipetting variation, bubbles, inadequate mixing, clot/particulate, intermittent probe blockage or handling error.\nFirst actions: inspect sample/control, mixing, pipette/probe, cuvettes and aspiration; repeat according to SOP and investigate recurrence.',high:'Possible causes: calibration shift, reagent deterioration/contamination, incorrect reconstitution, temperature or instrument fault.\nFirst actions: check both control levels, calibration, reagent preparation/lot, blank and instrument status.',low:'Possible causes: incorrect dilution/reconstitution, reagent deterioration, calibration error or instrument aspiration problem.\nFirst actions: verify preparation, expiry/storage, calibration and aspiration; run fresh control if indicated.',one:'Possible causes: level-specific control deterioration, matrix effect, preparation error or concentration-dependent method issue.\nFirst actions: inspect that control vial, reconstitution, storage, expiry and target assignment; compare the second level and check the patient-result impact.'};show('troubleOut',data[document.getElementById('trouble').value],'warn')}
+</script></body></html>
