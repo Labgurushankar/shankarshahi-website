@@ -67,6 +67,7 @@ button{
   border:1px solid var(--line);padding:3px 4px;font-size:9.5px;text-align:center;vertical-align:middle
 }
 .mc-table th{background:#eee;font-size:9.5px}
+.mc-table input.yr{width:26px;padding:0;border-bottom:1px dotted #111;font-weight:700}
 .mc-table input,.slides input,.slides select{
   width:100%;border:0;outline:none;background:transparent;text-align:center;font-size:9.5px;padding:1px
 }
@@ -165,6 +166,23 @@ button{
   .signature-row input{font-size:7.5px!important;padding:0!important}
   .smallnote{display:none!important}
 
+  /* Taller rows so the form fills one A4 landscape page */
+  .info-grid{row-gap:4px!important}
+  .field input{height:17px!important}
+  .section-title{margin:6px 0 3px!important}
+  .mc-table th,.mc-table td{height:24px!important;font-size:8.5px!important}
+  .mc-table tr:last-child td{height:18px!important}
+  .mc-table input{font-size:9px!important}
+  .mc-table input[type="checkbox"]{width:10px!important;height:10px!important;vertical-align:middle}
+  .slides thead th{height:20px!important}
+  .slides tbody td{height:30px!important;font-size:9px!important}
+  .slides input,.slides select{font-size:9px!important;height:15px!important}
+  .slides select{appearance:none;-webkit-appearance:none;text-align-last:center;color:#000}
+  .slides input[id^="scanty_"]{font-size:7.5px!important;height:12px!important;margin-top:0!important}
+  .signature-row{margin-top:14px!important;font-size:9px!important}
+  input::placeholder{color:transparent!important}
+  .yr::placeholder{color:#111!important}
+
   /* Prevent responsive CSS from stacking sections in print preview. */
   .main,.main tbody,.main tr,.main td{display:revert!important;width:auto!important}
 }
@@ -227,7 +245,7 @@ button{
     <div class="section-title">MC Report & Process of Slide Selection</div>
     <table class="mc-table">
       <tr>
-        <th colspan="2">MC Report of Previous Year</th>
+        <th colspan="2">MC Report of Previous Year (20<input id="prevYearFrom" class="yr" maxlength="2" inputmode="numeric" placeholder="....">/20<input id="prevYearTo" class="yr" maxlength="2" inputmode="numeric" placeholder="....">)</th>
         <th colspan="2">Process of Slide Selection</th>
         <th colspan="2">MC Report of Current Fiscal Year</th>
       </tr>
@@ -237,7 +255,7 @@ button{
         <td class="label">Annual Sample Size</td>
         <td class="calc"><input id="annualSample" readonly></td>
         <td class="label">S. No. of First Slide Selected</td>
-        <td><input id="firstSlideSelected" type="number" value="1"></td>
+        <td class="calc"><input id="firstSlideSelected" type="text" readonly></td>
       </tr>
       <tr>
         <td class="label">Total Negative Slides</td>
@@ -245,7 +263,7 @@ button{
         <td class="label">Quarterly Sample Size</td>
         <td class="calc"><input id="quarterlySample" type="text" inputmode="decimal" value="35" oninput="manualQuarterEdited()"></td>
         <td class="label">Total Negative Slides Sent for EQA</td>
-        <td><input id="sentNegative" type="number" value="0" oninput="calculateAll()"></td>
+        <td class="calc"><input id="sentNegative" type="number" value="0" readonly></td>
       </tr>
       <tr>
         <td class="label">Total Positive Slides</td>
@@ -253,7 +271,7 @@ button{
         <td class="label">Total Slides Examined during Last Quarter</td>
         <td><input id="lastQuarterSlides" type="number" value="0" oninput="calculateAll()"></td>
         <td class="label">Total Positive Slides Sent for EQA</td>
-        <td><input id="sentPositive" type="number" value="0" oninput="calculateAll()"></td>
+        <td class="calc"><input id="sentPositive" type="number" value="0" readonly></td>
       </tr>
       <tr>
         <td class="label">Slide Positivity Rate (SPR)</td>
@@ -267,6 +285,7 @@ button{
         <td colspan="6" style="text-align:left;padding:2px 4px">
           <label style="font-size:8.5px"><input id="quarterAuto" type="checkbox" checked onchange="quarterModeChanged()"> Quarterly sample size auto = Annual Sample Size ÷ 3</label>
           <span style="margin-left:18px;font-size:8.5px;font-weight:700">Auto: Total = Negative + Positive</span>
+          <span style="margin-left:18px;font-size:10px;font-weight:800;background:#ffeb3b;border:1px solid #c9a800;border-radius:3px;padding:1px 8px">1st slide selected from the last digit of bank Note number</span>
         </td>
       </tr>
     </table>
@@ -385,7 +404,22 @@ function calculateAll(){
     document.getElementById('slideInterval').value=interval>0?Math.max(1,Math.round(interval)):'0';
   }
 
+  updateFromSlides();
   document.getElementById('sentTotal').value=num('sentNegative')+num('sentPositive');
+}
+// First slide no. and EQA totals come from the Selected Slides table
+function updateFromSlides(){
+  const first=document.getElementById('slide_1');
+  if(!first) return; // table not built yet
+  document.getElementById('firstSlideSelected').value=first.value.trim();
+  let negative=0, positive=0;
+  for(let i=1;i<=30;i++){
+    const r=document.getElementById('result_'+i).value;
+    if(r==='Negative') negative++;
+    else if(['Scanty','1+','2+','3+','Positive'].includes(r)) positive++;
+  }
+  document.getElementById('sentNegative').value=negative;
+  document.getElementById('sentPositive').value=positive;
 }
 function quarterModeChanged(){
   calculateAll();
@@ -400,9 +434,9 @@ function buildSlides(){
     html+='<tr>';
     nums.forEach(n=>{
       html+=`<td>${n}</td>
-      <td><input id="slide_${n}" type="text"></td>
+      <td><input id="slide_${n}" type="text" oninput="calculateAll()"></td>
       <td>
-        <select id="result_${n}" onchange="toggleScantyDetail(${n})">
+        <select id="result_${n}" onchange="toggleScantyDetail(${n});calculateAll()">
           <option value=""></option>
           <option>Negative</option>
           <option>Scanty</option>
@@ -419,6 +453,7 @@ function buildSlides(){
   body.innerHTML=html;
 }
 buildSlides();
+calculateAll();
 function toggleScantyDetail(n){
   const sel=document.getElementById('result_'+n);
   const detail=document.getElementById('scanty_'+n);
@@ -433,7 +468,7 @@ function toggleScantyDetail(n){
 
 function allIds(){
   const base=['microscopyCenter','district','localLevel','quarterYear','monthFrom','monthTo','recordDate','labIncharge',
-  'recordedBy','recordSignature','contactNo','email','supervisor','supervisorSignature','prevTotal','prevNegative',
+  'prevYearFrom','prevYearTo','recordedBy','recordSignature','contactNo','email','supervisor','supervisorSignature','prevTotal','prevNegative',
   'prevPositive','annualSample','quarterlySample','lastQuarterSlides','positivityRate','slideInterval','firstSlideSelected',
   'sentNegative','sentPositive','sentTotal','preparedBy','checkedBy','approvedBy'];
   for(let i=1;i<=30;i++){base.push('slide_'+i,'result_'+i,'scanty_'+i)}
@@ -466,7 +501,6 @@ function resetAll(){
   document.getElementById('prevTotal').value=280;
   document.getElementById('prevNegative').value=268;
   document.getElementById('prevPositive').value=12;
-  document.getElementById('firstSlideSelected').value=1;
   document.getElementById('quarterAuto').checked=true;
   quarterModeChanged(); calculateAll();
 }
